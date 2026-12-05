@@ -114,7 +114,7 @@ FROM def_plays
 GROUP BY player_id, season;
 """
 
-# build the QB table from passing, rushing and situational stats
+# build the QB table from passing, rushing and situational stats, plus years of experience (0 = rookie)
 qb_sql = f"""
 DROP TABLE IF EXISTS qb_season;
 CREATE TABLE qb_season AS
@@ -140,7 +140,7 @@ rushing AS (
     GROUP BY rusher_player_id, season
 )
 SELECT pl.player_id, pl.player_name, pa.season,
-       s.games, pa.attempts, pa.completions, pa.pass_yards, pa.pass_tds,
+       s.games, r.years_exp, pa.attempts, pa.completions, pa.pass_yards, pa.pass_tds,
        pa.interceptions, pa.sacks,
        COALESCE(ru.carries, 0)    AS carries,
        COALESCE(ru.rush_yards, 0) AS rush_yards,
@@ -151,6 +151,7 @@ FROM passing pa
 JOIN players pl            ON pl.player_id = pa.player_id
 JOIN player_situational s  ON s.player_id = pa.player_id AND s.season = pa.season
 LEFT JOIN rushing ru       ON ru.player_id = pa.player_id AND ru.season = pa.season
+LEFT JOIN rosters r        ON r.player_id = pa.player_id AND r.season = pa.season
 WHERE pl.position = 'QB'
   AND s.games >= {MIN_GAMES};
 """
@@ -179,7 +180,7 @@ receiving AS (
     GROUP BY receiver_player_id, season
 )
 SELECT pl.player_id, pl.player_name, ru.season,
-       s.games, ru.carries, ru.rush_yards, ru.rush_tds,
+       s.games, r.years_exp, ru.carries, ru.rush_yards, ru.rush_tds,
        COALESCE(re.targets, 0)    AS targets,
        COALESCE(re.receptions, 0) AS receptions,
        COALESCE(re.rec_yards, 0)  AS rec_yards,
@@ -190,6 +191,7 @@ FROM rushing ru
 JOIN players pl            ON pl.player_id = ru.player_id
 JOIN player_situational s  ON s.player_id = ru.player_id AND s.season = ru.season
 LEFT JOIN receiving re     ON re.player_id = ru.player_id AND re.season = ru.season
+LEFT JOIN rosters r        ON r.player_id = ru.player_id AND r.season = ru.season
 WHERE pl.position = 'RB'
   AND s.games >= {MIN_GAMES};
 """
@@ -209,12 +211,13 @@ WITH receiving AS (
     GROUP BY receiver_player_id, season
 )
 SELECT pl.player_id, pl.player_name, pl.position, re.season,
-       s.games, re.targets, re.receptions, re.rec_yards, re.rec_tds,
+       s.games, r.years_exp, re.targets, re.receptions, re.rec_yards, re.rec_tds,
        s.total_epa, s.epa_per_play, s.third_down_epa, s.q4_epa,
        s.close_game_epa, s.two_minute_epa
 FROM receiving re
 JOIN players pl            ON pl.player_id = re.player_id
 JOIN player_situational s  ON s.player_id = re.player_id AND s.season = re.season
+LEFT JOIN rosters r        ON r.player_id = re.player_id AND r.season = re.season
 WHERE pl.position IN ('WR', 'TE')
   AND s.games >= {MIN_GAMES};
 """
@@ -247,7 +250,7 @@ SELECT pl.player_id, pl.player_name, pl.position,
             WHEN pl.position IN {LB_POSITIONS} THEN 'LB'
             WHEN pl.position IN {DB_POSITIONS} THEN 'DB'
        END AS position_group,
-       t.season, s.games,
+       t.season, s.games, r.years_exp,
        t.solo_tackles, t.total_tackles, t.tfl, t.sacks, t.qb_hits,
        t.interceptions, t.pass_breakups, t.forced_fumbles,
        s.total_epa, s.epa_per_play, s.third_down_epa, s.q4_epa,
@@ -255,6 +258,7 @@ SELECT pl.player_id, pl.player_name, pl.position,
 FROM totals t
 JOIN players pl            ON pl.player_id = t.player_id
 JOIN def_situational s     ON s.player_id = t.player_id AND s.season = t.season
+LEFT JOIN rosters r        ON r.player_id = t.player_id AND r.season = t.season
 WHERE pl.position IN {DL_POSITIONS + LB_POSITIONS + DB_POSITIONS}
   AND s.games >= {MIN_GAMES};
 """
@@ -263,7 +267,7 @@ WHERE pl.position IN {DL_POSITIONS + LB_POSITIONS + DB_POSITIONS}
 dl_sql = """
 DROP TABLE IF EXISTS dl_season;
 CREATE TABLE dl_season AS
-SELECT player_id, player_name, position, season, games,
+SELECT player_id, player_name, position, season, games, years_exp,
        total_tackles, tfl, sacks, qb_hits,
        total_epa, epa_per_play, third_down_epa, q4_epa, close_game_epa, two_minute_epa
 FROM def_season
@@ -274,7 +278,7 @@ WHERE position_group = 'DL';
 lb_sql = """
 DROP TABLE IF EXISTS lb_season;
 CREATE TABLE lb_season AS
-SELECT player_id, player_name, position, season, games,
+SELECT player_id, player_name, position, season, games, years_exp,
        total_tackles, tfl, pass_breakups, interceptions, sacks,
        total_epa, epa_per_play, third_down_epa, q4_epa, close_game_epa, two_minute_epa
 FROM def_season
@@ -285,7 +289,7 @@ WHERE position_group = 'LB';
 db_sql = """
 DROP TABLE IF EXISTS db_season;
 CREATE TABLE db_season AS
-SELECT player_id, player_name, position, season, games,
+SELECT player_id, player_name, position, season, games, years_exp,
        total_tackles, tfl, interceptions, pass_breakups,
        total_epa, epa_per_play, third_down_epa, q4_epa, close_game_epa, two_minute_epa
 FROM def_season

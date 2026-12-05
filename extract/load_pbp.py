@@ -33,9 +33,18 @@ player_stats = nrp.load_player_stats(SEASONS).select([
     "player_id", "player_display_name", "position", "team"
 ]).to_pandas()
 
-# load the play-by-play data and player stats into the SQLite database
+# load each season's roster for years of experience (0 = rookie), renaming gsis_id to match player_id
+rosters = nrp.load_rosters(SEASONS).select([
+    "gsis_id", "season", "years_exp"
+]).to_pandas().rename(columns={"gsis_id": "player_id"})
+
+# drop roster rows without an id, and keep one row per player per season
+rosters = rosters.dropna(subset=["player_id"]).drop_duplicates(subset=["player_id", "season"])
+
+# load the play-by-play data, player stats and rosters into the SQLite database
 with sqlite3.connect(DB_PATH) as conn: 
     pbp.to_sql("plays", conn, if_exists="replace", index=False)
     player_stats.to_sql("player_stats_raw", conn, if_exists="replace", index=False)
+    rosters.to_sql("rosters", conn, if_exists="replace", index=False)
     
-print(f"Loaded {len(pbp)} plays and {len(player_stats)} player stats into {DB_PATH}")
+print(f"Loaded {len(pbp)} plays, {len(player_stats)} player stats and {len(rosters)} roster rows into {DB_PATH}")
