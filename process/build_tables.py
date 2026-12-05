@@ -5,7 +5,8 @@ import sqlite3
 DB_PATH = Path(__file__).resolve().parents[1] / "data" / "nfl.db"
 
 # minimum games played to be eligible (about one standard deviation above the QB mean)
-MIN_GAMES = 14
+# games come from snap counts; if a player has no snap data, games with a recorded play are used instead
+MIN_GAMES = 4
 
 # keep only regular-season pass and run plays (no playoffs, kneels or two-point attempts)
 reg_plays_sql = """
@@ -27,6 +28,18 @@ SELECT player_id,
        MAX(position)            AS position
 FROM player_stats_raw
 GROUP BY player_id;
+"""
+
+# count true regular-season games played for each player from snap counts
+games_played_sql = """
+DROP TABLE IF EXISTS games_played;
+CREATE TABLE games_played AS
+SELECT ids.player_id, sc.season, COUNT(DISTINCT sc.week) AS games
+FROM snap_counts sc
+JOIN player_ids ids ON ids.pfr_id = sc.pfr_player_id
+WHERE sc.game_type = 'REG'
+  AND sc.offense_snaps + sc.defense_snaps + sc.st_snaps > 0
+GROUP BY ids.player_id, sc.season;
 """
 
 # list every defensive stat credited on each play (half sacks count as 0.5)
@@ -140,7 +153,7 @@ rushing AS (
     GROUP BY rusher_player_id, season
 )
 SELECT pl.player_id, pl.player_name, pa.season,
-       s.games, r.years_exp, pa.attempts, pa.completions, pa.pass_yards, pa.pass_tds,
+       COALESCE(g.games, s.games) AS games, r.years_exp, pa.attempts, pa.completions, pa.pass_yards, pa.pass_tds,
        pa.interceptions, pa.sacks,
        COALESCE(ru.carries, 0)    AS carries,
        COALESCE(ru.rush_yards, 0) AS rush_yards,
@@ -152,8 +165,9 @@ JOIN players pl            ON pl.player_id = pa.player_id
 JOIN player_situational s  ON s.player_id = pa.player_id AND s.season = pa.season
 LEFT JOIN rushing ru       ON ru.player_id = pa.player_id AND ru.season = pa.season
 LEFT JOIN rosters r        ON r.player_id = pa.player_id AND r.season = pa.season
+LEFT JOIN games_played g   ON g.player_id = pa.player_id AND g.season = pa.season
 WHERE pl.position = 'QB'
-  AND s.games >= {MIN_GAMES};
+  AND COALESCE(g.games, s.games) >= {MIN_GAMES};
 """
 
 # build the RB table from rushing, receiving and situational stats
@@ -180,7 +194,7 @@ receiving AS (
     GROUP BY receiver_player_id, season
 )
 SELECT pl.player_id, pl.player_name, ru.season,
-       s.games, r.years_exp, ru.carries, ru.rush_yards, ru.rush_tds,
+       COALESCE(g.games, s.games) AS games, r.years_exp, ru.carries, ru.rush_yards, ru.rush_tds,
        COALESCE(re.targets, 0)    AS targets,
        COALESCE(re.receptions, 0) AS receptions,
        COALESCE(re.rec_yards, 0)  AS rec_yards,
@@ -192,8 +206,9 @@ JOIN players pl            ON pl.player_id = ru.player_id
 JOIN player_situational s  ON s.player_id = ru.player_id AND s.season = ru.season
 LEFT JOIN receiving re     ON re.player_id = ru.player_id AND re.season = ru.season
 LEFT JOIN rosters r        ON r.player_id = ru.player_id AND r.season = ru.season
+LEFT JOIN games_played g   ON g.player_id = ru.player_id AND g.season = ru.season
 WHERE pl.position = 'RB'
-  AND s.games >= {MIN_GAMES};
+  AND COALESCE(g.games, s.games) >= {MIN_GAMES};
 """
 
 # build the WR/TE table from receiving and situational stats
@@ -211,15 +226,16 @@ WITH receiving AS (
     GROUP BY receiver_player_id, season
 )
 SELECT pl.player_id, pl.player_name, pl.position, re.season,
-       s.games, r.years_exp, re.targets, re.receptions, re.rec_yards, re.rec_tds,
+       COALESCE(g.games, s.games) AS games, r.years_exp, re.targets, re.receptions, re.rec_yards, re.rec_tds,
        s.total_epa, s.epa_per_play, s.third_down_epa, s.q4_epa,
        s.close_game_epa, s.two_minute_epa
 FROM receiving re
 JOIN players pl            ON pl.player_id = re.player_id
 JOIN player_situational s  ON s.player_id = re.player_id AND s.season = re.season
 LEFT JOIN rosters r        ON r.player_id = re.player_id AND r.season = re.season
+LEFT JOIN games_played g   ON g.player_id = re.player_id AND g.season = re.season
 WHERE pl.position IN ('WR', 'TE')
-  AND s.games >= {MIN_GAMES};
+  AND COALESCE(g.games, s.games) >= {MIN_GAMES};
 """
 
 # group the raw position labels into DL, LB and DB
@@ -250,7 +266,7 @@ SELECT pl.player_id, pl.player_name, pl.position,
             WHEN pl.position IN {LB_POSITIONS} THEN 'LB'
             WHEN pl.position IN {DB_POSITIONS} THEN 'DB'
        END AS position_group,
-       t.season, s.games, r.years_exp,
+       t.season, COALESCE(g.games, s.games) AS games, r.years_exp,
        t.solo_tackles, t.total_tackles, t.tfl, t.sacks, t.qb_hits,
        t.interceptions, t.pass_breakups, t.forced_fumbles,
        s.total_epa, s.epa_per_play, s.third_down_epa, s.q4_epa,
@@ -259,8 +275,9 @@ FROM totals t
 JOIN players pl            ON pl.player_id = t.player_id
 JOIN def_situational s     ON s.player_id = t.player_id AND s.season = t.season
 LEFT JOIN rosters r        ON r.player_id = t.player_id AND r.season = t.season
+LEFT JOIN games_played g   ON g.player_id = t.player_id AND g.season = t.season
 WHERE pl.position IN {DL_POSITIONS + LB_POSITIONS + DB_POSITIONS}
-  AND s.games >= {MIN_GAMES};
+  AND COALESCE(g.games, s.games) >= {MIN_GAMES};
 """
 
 # build the DL table (QB hits stand in for pressures)
@@ -300,6 +317,7 @@ WHERE position_group = 'DB';
 QUERIES = [
     ("reg_plays", reg_plays_sql),
     ("players", players_sql),
+    ("games_played", games_played_sql),
     ("defensive_credits", defensive_credits_sql),
     ("player_plays", player_plays_sql),
     ("player_situational", player_situational_sql),

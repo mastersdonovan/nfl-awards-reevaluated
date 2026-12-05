@@ -1,0 +1,95 @@
+NFL AP MVP Voting 
+Games	Passing	Rushing	Receiving			
+Rk	Pos	Player	Tm	Vote Pts	1st Place	Share	G	GS	Cmp	Att	Yds	TD	Int	Att	Yds	TD	Rec	Yds	TD	Solo	Sk	Int
+1	QB	Josh Allen	Buffalo Bills	378.0	27	77.1%	17	17	307	483	3731	28	6	102	531	12	0	7	1	0	0.0	0
+2	QB	Lamar Jackson	Baltimore Ravens	352.0	22	71.8%	17	17	316	474	4172	41	4	139	915	4	0	0	0	0	0.0	0
+3	RB	Saquon Barkley	Philadelphia Eagles	117.0	0	23.9%	16	16	0	0	0	0	0	345	2005	13	33	278	2	0	0.0	0
+4	QB	Joe Burrow	Cincinnati Bengals	82.0	0	16.7%	17	17	460	652	4918	43	9	42	201	2	0	0	0	0	0.0	0
+5	QB	Jared Goff	Detroit Lions	47.0	0	9.6%	17	17	390	539	4629	37	12	35	56	0	1	7	1	0	0.0	0
+6	QB	Patrick Mahomes	Kansas City Chiefs	31.0	0	6.3%	16	16	392	581	3928	26	11	58	307	2	1	2	0	0	0.0	0
+7	QB	Jayden Daniels	Washington Commanders	7.0	0	1.4%	17	17	331	480	3568	25	9	148	891	6	0	0	0	0	0.0	0
+8	WR	Ja'Marr Chase	Cincinnati Bengals	6.0	0	1.2%	17	16	0	0	0	0	0	3	32	0	127	1708	17	0	0.0	0
+9	QB	Justin Herbert	Los Angeles Chargers	4.0	0	0.8%	17	17	332	504	3870	23	3	69	306	2	0	0	0	0	0.0	0
+10	QB	Sam Darnold	Minnesota Vikings	3.0	0	0.6%	17	17	361	545	4319	35	12	67	212	1	0	0	0	0	0.0	0
+11	QB	Baker Mayfield	Tampa Bay Buccaneers	2.0	0	0.4%	17	17	407	570	4500	41	16	60	378	3	0	0	0	0	0.0	0
+NFL AP Offensive Player of the Year Voting 
+Games	Passing	Rushing	Receiving
+Rk	Pos	Player	Tm	Vote Pts	1st Place	Share	G	GS	Cmp	Att	Yds	TD	Int	Att	Yds	TD	Rec	Yds	TD
+1	RB	Saquon Barkley	Philadelphia Eagles	396.0	34	80.8%	16	16	0	0	0	0	0	345	2005	13	33	278	2
+2	QB	Lamar Jackson	Baltimore Ravens	182.0	12	37.1%	17	17	316	474	4172	41	4	139	915	4	0	0	0
+3	WR	Ja'Marr Chase	Cincinnati Bengals	166.0	0	33.9%	17	16	0	0	0	0	0	3	32	0	127	1708	17
+4	RB	Derrick Henry	Baltimore Ravens	89.0	1	18.2%	17	17	0	0	0	0	0	325	1921	16	19	193	2
+5	QB	Joe Burrow	Cincinnati Bengals	78.0	1	15.9%	17	17	460	652	4918	43	9	42	201	2	0	0	0
+6	QB	Josh Allen	Buffalo Bills	48.0	1	9.8%	17	17	307	483	3731	28	6	102	531	12	0	7	1
+7	WR	Justin Jefferson	Minnesota Vikings	25.0	0	5.1%	17	17	1	1	22	0	0	1	3	0	103	1533	10
+8	RB	Jahmyr Gibbs	Detroit Lions	21.0	0	4.3%	17	4	0	0	0	0	0	250	1412	16	52	517	4
+9	QB	Jared Goff	Detroit Lions	5.0	0	1%	17	17	390	539	4629	37	12	35	56	0	1	7	1
+10	G	Joe Thuney	Kansas City Chiefs	4.0	0	0.8%	17	17	0	0	0	0	0	0	0	0	0	0	0
+11	RB	Kyren Williams	Los Angeles Rams	2.0	0	0.4%	16	16	0	0	0	0	0	316	1299	14	34	182	2
+12	WR	Amon-Ra St. Brown	Detroit Lions	2.0	0	0.4%	17	17	1	1	7	1	0	2	6	0	115	1263	12
+13	T	Penei Sewell	Detroit Lions	2.0	0	0.4%	17	17	0	0	0	0	0	0	0	0	0	0	0
+14	QB	Baker Mayfield	Tampa Bay Buccaneers	2.0	0	0.4%	17	17	407	570	4500	41	16	60	378	3	0	0	0
+15	TE	George Kittle	San Francisco 49ers	2.0	0	0.4%	15	15	0	0	0	0	0	0	0	0	78	1106	8
+16	RB	Josh Jacobs	Green Bay Packers	2.0	0	0.4%	17	17	0	0	0	0	0	301	1329	15	36	342	1
+17	T	Jordan Mailata	Philadelphia Eagles	1.0	0	0.2%	12	12	0	0	0	0	0	0	0	0	0	0	0
+18	QB	Patrick Mahomes	Kansas City Chiefs	1.0	0	0.2%	16	16	392	581	3928	26	11	58	307	2	1	2	0
+19	QB	Jayden Daniels	Washington Commanders	1.0	0	0.2%	17	17	331	480	3568	25	9	148	891	6	0	0	0
+NFL AP Defensive Player of the Year Voting 
+Games	Tackles		Def Interceptions
+Rk	Pos	Player	Tm	Vote Pts	1st Place	Share	G	GS	Solo	Ast	Sk	Int	Yds	TD
+1	CB	Patrick Surtain II	Denver Broncos	320.0	25	65.3%	16	16	34	11	0.0	4	132	1
+2	DE	Trey Hendrickson	Cincinnati Bengals	203.0	11	41.4%	17	17	33	13	17.5	0	0	0
+3	DE	Myles Garrett	Cleveland Browns	157.0	5	32%	17	17	40	7	14.0	0	0	0
+4	LB	T.J. Watt	Pittsburgh Steelers	111.0	3	22.7%	17	17	40	21	11.5	0	0	0
+5	LB	Zack Baun	Philadelphia Eagles	63.0	2	12.9%	16	16	93	58	3.5	1	0	0
+6	S	Kerby Joseph	Detroit Lions	60.0	1	12.2%	17	17	58	25	0.0	9	99	1
+7	OLB	Andrew Van Ginkel	Minnesota Vikings	21.0	1	4.3%	17	17	50	29	11.5	2	73	2
+8	S	Xavier McKinney	Green Bay Packers	17.0	0	3.5%	17	17	60	28	1.0	8	128	0
+9	OLB	Nik Bonitto	Denver Broncos	16.0	0	3.3%	17	15	33	15	13.5	1	71	1
+10	S	Kyle Hamilton	Baltimore Ravens	16.0	0	3.3%	17	17	77	30	2.0	1	0	0
+11	OLB	Jonathan Greenard	Minnesota Vikings	10.0	1	2%	17	17	41	18	12.0	0	0	0
+12	DT	Jalen Carter	Philadelphia Eagles	7.0	0	1.4%	16	15	25	17	4.5	0	0	0
+13	DT	Cameron Heyward	Pittsburgh Steelers	6.0	0	1.2%	17	17	35	36	8.0	0	0	0
+14	DE	Will Anderson	Houston Texans	3.0	0	0.6%	14	14	27	10	11.0	0	0	0
+15	DE	Leonard Williams	Seattle Seahawks	3.0	0	0.6%	16	16	37	27	11.0	1	92	1
+16	DE	Zach Allen	Denver Broncos	3.0	0	0.6%	16	16	32	29	8.5	0	0	0
+17	DT	Chris Jones	Kansas City Chiefs	2.0	0	0.4%	15	15	19	18	5.0	0	0	0
+18	LB	Micah Parsons	Dallas Cowboys	2.0	0	0.4%	13	13	30	13	12.0	0	0	0
+19	CB	Derek Stingley Jr.	Houston Texans	2.0	0	0.4%	17	17	37	17	0.0	5	48	0
+20	LB	Zaire Franklin	Indianapolis Colts	2.0	0	0.4%	17	17	93	80	3.5	2	4	0
+21	MLB	Bobby Wagner	Washington Commanders	2.0	0	0.4%	17	17	75	57	2.0	0	0	0
+22	CB	Trent McDuffie	Kansas City Chiefs	1.0	0	0.2%	16	16	45	14	0.5	2	0	0
+23	DE	Danielle Hunter	Houston Texans	1.0	0	0.2%	17	17	31	15	12.0	0	0	0
+24	CB	Christian Benford	Buffalo Bills	1.0	0	0.2%	15	15	50	14	1.0	2	30	0
+NFL AP Offensive Rookie of the Year Voting 
+Games	Passing	Rushing	Receiving
+Rk	Pos	Player	Tm	Vote Pts	1st Place	Share	G	GS	Cmp	Att	Yds	TD	Int	Att	Yds	TD	Rec	Yds	TD
+1	QB	Jayden Daniels	Washington Commanders	485.0	48	99%	17	17	331	480	3568	25	9	148	891	6	0	0	0
+2	TE	Brock Bowers	Las Vegas Raiders	209.0	1	42.7%	17	16	0	0	0	0	0	5	13	0	112	1194	5
+3	QB	Bo Nix	Denver Broncos	151.0	0	30.8%	17	17	376	567	3775	29	12	92	430	4	1	2	1
+4	WR	Brian Thomas	Jacksonville Jaguars	81.0	0	16.5%	17	16	0	0	0	0	0	6	48	0	87	1282	10
+5	WR	Malik Nabers	New York Giants	51.0	0	10.4%	15	13	0	1	0	0	0	5	2	0	109	1204	7
+6	RB	Bucky Irving	Tampa Bay Buccaneers	31.0	0	6.3%	17	3	0	0	0	0	0	207	1122	8	47	392	0
+7	OT	Joe Alt	Los Angeles Chargers	8.0	0	1.6%	16	16	0	0	0	0	0	0	0	0	0	0	0
+8	QB	Drake Maye	New England Patriots	6.0	0	1.2%	13	12	225	338	2276	15	10	54	421	2	0	0	0
+9	WR	Ladd McConkey	Los Angeles Chargers	5.0	0	1%	16	14	0	0	0	0	0	0	0	0	82	1149	7
+10	QB	Caleb Williams	Chicago Bears	2.0	0	0.4%	17	17	351	562	3541	20	6	81	489	0	0	0	0
+NFL AP Defensive Rookie of the Year Voting 
+Games	Tackles		Def Interceptions
+Rk	Pos	Player	Tm	Vote Pts	1st Place	Share	G	GS	Solo	Ast	Sk	Int	Yds	TD
+1	OLB	Jared Verse	Los Angeles Rams	417.0	36	85.1%	17	16	36	30	4.5	0	0	0
+2	CB	Quinyon Mitchell	Philadelphia Eagles	234.0	9	47.8%	16	16	37	9	0.0	0	0	0
+3	DE	Braden Fiske	Los Angeles Rams	96.0	1	19.6%	17	8	20	24	8.5	0	0	0
+4	DB	Cooper DeJean	Philadelphia Eagles	88.0	0	18%	16	9	38	13	0.5	0	0	0
+5	LB	Chop Robinson	Miami Dolphins	73.0	0	14.9%	17	1	16	10	6.0	0	0	0
+6	LB	Edgerrin Cooper	Green Bay Packers	30.0	0	6.1%	14	4	57	30	3.5	1	22	0
+7	CB	Tarheeb Still	Los Angeles Chargers	27.0	1	5.5%	14	12	45	17	0.5	4	85	1
+8	S	Calen Bullock	Houston Texans	17.0	1	3.5%	17	13	37	17	0.0	5	96	0
+9	CB	Mike Sainristil	Washington Commanders	14.0	1	2.9%	17	16	62	31	0.0	2	38	0
+10	CB	Kamari Lassiter	Houston Texans	12.0	0	2.4%	14	14	42	16	0.0	3	9	0
+11	CB	Nate Wiggins	Baltimore Ravens	7.0	0	1.4%	15	6	25	8	0.0	1	26	1
+12	DE	Laiatu Latu	Indianapolis Colts	5.0	0	1%	17	1	16	16	4.0	0	0	0
+13	NT	T'Vondre Sweat	Tennessee Titans	5.0	0	1%	17	16	22	29	1.0	0	0	0
+14	S	Malik Mustapha	San Francisco 49ers	2.0	0	0.4%	16	12	32	40	0.0	1	1	0
+15	CB	Terrion Arnold	Detroit Lions	1.0	0	0.2%	16	15	47	13	0.0	0	0	0
+16	S	Tykee Smith	Tampa Bay Buccaneers	1.0	0	0.2%	13	6	38	16	0.0	2	0	0
