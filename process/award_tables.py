@@ -14,6 +14,7 @@ AWARDS = ["MVP", "OPOY", "DPOY", "OROY", "DROY"]
 GAMES_BELOW_MEAN = 1
 
 # stack the QB, RB and WR/TE tables into one offensive pool, filling stats a position doesn't have with 0
+offense_pool_sql = """
 DROP TABLE IF EXISTS offense_pool;
 CREATE TABLE offense_pool AS
 SELECT player_id, player_name, 'QB' AS position, season, games, years_exp,
