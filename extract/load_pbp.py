@@ -3,7 +3,7 @@ import sqlite3
 import nflreadpy as nrp 
 
 #establish the path to the database file
-SEASONS = [2024]
+SEASONS = list(range(2012, 2026))
 DB_PATH = Path(__file__).resolve().parents[1] / "data" / "nfl.db"
 DB_PATH.parent.mkdir(exist_ok=True)
 

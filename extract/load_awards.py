@@ -4,7 +4,7 @@ import sqlite3
 import pandas as pd
 
 #establish the path to the database file (use the same seasons as load_pbp.py)
-SEASONS = [2021, 2024]
+SEASONS = list(range(2012, 2026))
 DB_PATH = Path(__file__).resolve().parents[1] / "data" / "nfl.db"
 
 # folder of voting tables copied from PFR (pro-football-reference.com/awards/awards_<season>.htm),
