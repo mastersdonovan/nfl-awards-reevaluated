@@ -40,7 +40,7 @@ SELECT player_id, player_name, position, season, games, years_exp,
 FROM receiver_season;
 """
 
-# every eligible defender, already in one table from build_tables.py
+# every eligible defender, with stats from the defensive tables (solo tackles, sacks, interceptions, etc.)
 defense_pool_sql = """
 DROP TABLE IF EXISTS defense_pool;
 CREATE TABLE defense_pool AS
@@ -150,11 +150,11 @@ with sqlite3.connect(DB_PATH) as conn:
     for award in AWARDS:
         table = f"{award.lower()}_candidates"
         rows, with_votes, winners = conn.execute(
-            f"SELECT COUNT(*), SUM(vote_pts > 0), SUM(won) FROM {table}"
+            f"SELECT COUNT(*), COUNT(vote_rank), SUM(won) FROM {table}"
         ).fetchone()
         print(f"{table}: {rows} candidates, {with_votes} with votes, {winners} winner(s)")
 
-    # list vote-getters missing from the candidate tables (e.g. linemen or under the games minimum)
+       # list vote-getters missing from the candidate tables (e.g. linemen or under the games minimum)
     print("\nVote-getters not in a candidate table:")
     for award in AWARDS:
         missing = conn.execute(f"""
@@ -166,4 +166,6 @@ with sqlite3.connect(DB_PATH) as conn:
             ORDER BY v.season, v.vote_pts DESC
         """).fetchall()
         for season, name, pos, pts in missing:
-            print(f"  {award} {season}: {name} ({pos}), {pts:g} pts")
+            # a few 2025 rows have no vote points listed on PFR
+            points = f"{pts:g} pts" if pts is not None else "no points listed"
+            print(f"  {award} {season}: {name} ({pos}), {points}")
