@@ -57,9 +57,9 @@ def parse_awards_text(text, season):
         cells = [c.strip() for c in line.split("\t")]
         heading = line.strip()
 
-        # a heading starts a new award's table (older pages put the year in front, e.g. "2021 NFL AP MVP Voting")
-        match = next((code for name, code in AWARDS.items() if name in heading), None)
-        if match:
+        if match := next(
+            (code for name, code in AWARDS.items() if name in heading), None
+        ):
             award, header = match, None
             continue
 
