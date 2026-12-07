@@ -1,0 +1,25 @@
+2018 Awards Voting
+NFL AP MVP Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	QB	[Patrick Mahomes](https://www.pro-football-reference.com/players/M/MahoPa00.htm)	KAN	41.0	82%
+2	QB	[Drew Brees](https://www.pro-football-reference.com/players/B/BreeDr00.htm)	NOR	9.0	18%
+NFL AP Offensive Player of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	QB	[Patrick Mahomes](https://www.pro-football-reference.com/players/M/MahoPa00.htm)	KAN	30.0	60%
+2	QB	[Drew Brees](https://www.pro-football-reference.com/players/B/BreeDr00.htm)	NOR	16.0	32%
+3	RB	[Todd Gurley](https://www.pro-football-reference.com/players/G/GurlTo01.htm)	LAR	2.0	4%
+4	WR	[DeAndre Hopkins](https://www.pro-football-reference.com/players/H/HopkDe00.htm)	HOU	2.0	4%
+NFL AP Defensive Player of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	RDT	[Aaron Donald](https://www.pro-football-reference.com/players/D/DonaAa00.htm)	LAR	45.0	90%
+2	LOLB	[Khalil Mack](https://www.pro-football-reference.com/players/M/MackKh00.htm)	CHI	5.0	10%
+NFL AP Offensive Rookie of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	RB	[Saquon Barkley](https://www.pro-football-reference.com/players/B/BarkSa00.htm)	NYG	26.5	53%
+2	QB	[Baker Mayfield](https://www.pro-football-reference.com/players/M/MayfBa00.htm)	CLE	21.5	43%
+3	LG	[Quenton Nelson](https://www.pro-football-reference.com/players/N/NelsQu00.htm)	IND	2.0	4%
+NFL AP Defensive Rookie of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	LLB	[Shaquille Leonard](https://www.pro-football-reference.com/players/L/LeonDa00.htm)	IND	29.0	58%
+2	FS	[Derwin James](https://www.pro-football-reference.com/players/J/JameDe00.htm)	LAC	20.0	40%
+3	LOLB	[Bradley Chubb](https://www.pro-football-reference.com/players/C/ChubBr00.htm)	DEN	1.0	2%

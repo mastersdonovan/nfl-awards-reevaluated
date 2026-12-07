@@ -1,7 +1,6 @@
 pandas
 nflreadpy
 pyarrow
-lxml
 scikit-learn
 matplotlib
 seaborn

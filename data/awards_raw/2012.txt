@@ -1,0 +1,28 @@
+2012 Awards Voting
+NFL AP MVP Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	RB	[Adrian Peterson](https://www.pro-football-reference.com/players/P/PeteAd01.htm)	MIN	30.5	61%
+2	QB	[Peyton Manning](https://www.pro-football-reference.com/players/M/MannPe00.htm)	DEN	19.5	39%
+NFL AP Offensive Player of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	RB	[Adrian Peterson](https://www.pro-football-reference.com/players/P/PeteAd01.htm)	MIN	36.0	72%
+2	QB	[Peyton Manning](https://www.pro-football-reference.com/players/M/MannPe00.htm)	DEN	8.0	16%
+3	QB	[Tom Brady](https://www.pro-football-reference.com/players/B/BradTo00.htm)	NWE	2.0	4%
+4	WR	[Calvin Johnson](https://www.pro-football-reference.com/players/J/JohnCa00.htm)	DET	2.0	4%
+5	QB	[Aaron Rodgers](https://www.pro-football-reference.com/players/R/RodgAa00.htm)	GNB	2.0	4%
+NFL AP Defensive Player of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	LDE	[J.J. Watt](https://www.pro-football-reference.com/players/W/WattJ.00.htm)	HOU	49.0	98%
+2	LILB	[Von Miller](https://www.pro-football-reference.com/players/M/MillVo00.htm)	DEN	1.0	2%
+NFL AP Offensive Rookie of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	QB	[Robert Griffin III](https://www.pro-football-reference.com/players/G/GrifRo01.htm)	WAS	29.0	58%
+2	QB	[Andrew Luck](https://www.pro-football-reference.com/players/L/LuckAn00.htm)	IND	11.0	22%
+3	QB	[Russell Wilson](https://www.pro-football-reference.com/players/W/WilsRu00.htm)	SEA	10.0	20%
+NFL AP Defensive Rookie of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	MLB	[Luke Kuechly](https://www.pro-football-reference.com/players/K/KuecLu00.htm)	CAR	28.0	56%
+2	MLB	[Bobby Wagner](https://www.pro-football-reference.com/players/W/WagnBo00.htm)	SEA	11.0	22%
+3	RCB	[Casey Hayward](https://www.pro-football-reference.com/players/H/HaywCa00.htm)	GNB	6.0	12%
+4	RCB	[Jackrabbit Jenkins](https://www.pro-football-reference.com/players/J/JenkJa03.htm)	STL	3.0	6%
+5	RLB	[Lavonte David](https://www.pro-football-reference.com/players/D/DaviLa00.htm)	TAM	2.0	4%

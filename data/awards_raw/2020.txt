@@ -1,0 +1,29 @@
+2020 Awards Voting
+NFL AP MVP Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	QB	[Aaron Rodgers](https://www.pro-football-reference.com/players/R/RodgAa00.htm)	GNB	44.0	88%
+2	QB	[Josh Allen](https://www.pro-football-reference.com/players/A/AlleJo02.htm)	BUF	4.0	8%
+3	QB	[Patrick Mahomes](https://www.pro-football-reference.com/players/M/MahoPa00.htm)	KAN	2.0	4%
+NFL AP Offensive Player of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	RB	[Derrick Henry](https://www.pro-football-reference.com/players/H/HenrDe00.htm)	TEN	32.0	64%
+2	QB	[Patrick Mahomes](https://www.pro-football-reference.com/players/M/MahoPa00.htm)	KAN	5.0	10%
+3	QB	[Aaron Rodgers](https://www.pro-football-reference.com/players/R/RodgAa00.htm)	GNB	5.0	10%
+4	QB	[Josh Allen](https://www.pro-football-reference.com/players/A/AlleJo02.htm)	BUF	3.0	6%
+5	TE	[Travis Kelce](https://www.pro-football-reference.com/players/K/KelcTr00.htm)	KAN	3.0	6%
+6	RB	[Alvin Kamara](https://www.pro-football-reference.com/players/K/KamaAl00.htm)	NOR	2.0	4%
+NFL AP Defensive Player of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	DT	[Aaron Donald](https://www.pro-football-reference.com/players/D/DonaAa00.htm)	LAR	27.0	54%
+2	LOLB	[T.J. Watt](https://www.pro-football-reference.com/players/W/WattT.00.htm)	PIT	20.0	40%
+3	RCB	[Xavien Howard](https://www.pro-football-reference.com/players/H/HowaXa00.htm)	MIA	3.0	6%
+NFL AP Offensive Rookie of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	QB	[Justin Herbert](https://www.pro-football-reference.com/players/H/HerbJu00.htm)	LAC	41.0	82%
+2	WR	[Justin Jefferson](https://www.pro-football-reference.com/players/J/JeffJu00.htm)	MIN	9.0	18%
+NFL AP Defensive Rookie of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	LDE	[Chase Young](https://www.pro-football-reference.com/players/Y/YounCh04.htm)	WAS	42.5	85%
+2	RLB	[Jeremy Chinn](https://www.pro-football-reference.com/players/C/ChinJe00.htm)	CAR	4.5	9%
+3	LILB	[Patrick Queen](https://www.pro-football-reference.com/players/Q/QueePa00.htm)	BAL	2.0	4%
+4	SS	[Antoine Winfield Jr.](https://www.pro-football-reference.com/players/W/WinfAn00.htm)	TAM	1.0	2%

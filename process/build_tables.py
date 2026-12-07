@@ -4,8 +4,6 @@ import sqlite3
 # establish the path to the database file
 DB_PATH = Path(__file__).resolve().parents[1] / "data" / "nfl.db"
 
-# minimum games played to be eligible (about one standard deviation above the QB mean)
-# games come from snap counts; if a player has no snap data, games with a recorded play are used instead
 MIN_GAMES = 4
 
 # keep only regular-season pass and run plays (no playoffs, kneels or two-point attempts)

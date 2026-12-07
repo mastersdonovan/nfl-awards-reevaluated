@@ -4,12 +4,12 @@ import sqlite3
 import pandas as pd
 
 #establish the path to the database file (use the same seasons as load_pbp.py)
-SEASONS = [2024]
+SEASONS = [2021, 2024]
 DB_PATH = Path(__file__).resolve().parents[1] / "data" / "nfl.db"
 
 # folder of voting tables copied from PFR (pro-football-reference.com/awards/awards_<season>.htm),
 # one text file per season named <season>.txt
-RAW_DIR = Path(__file__).resolve().parent / "awards_raw"
+RAW_DIR = Path(__file__).resolve().parents[1] / "data" / "awards_raw"
 
 # map the heading above each voting table to a short award code
 AWARDS = {
@@ -21,14 +21,31 @@ AWARDS = {
 }
 
 # columns to keep from each voting table (the stat columns repeat what build_tables computes)
+# before 2022 each voter named one player, so PFR shows "Votes" and has no "1st Place" column
 VOTE_COLUMNS = {"Rk": "vote_rank", "Pos": "position_pfr", "Player": "player_name",
-                "Tm": "team", "Vote Pts": "vote_pts", "1st Place": "first_place_votes",
-                "Share": "vote_share"}
+                "Tm": "team", "Vote Pts": "vote_pts", "Votes": "vote_pts",
+                "1st Place": "first_place_votes", "Share": "vote_share"}
+
+# first season of ranked ballots (voters rank a top 5 for MVP, top 3 for the other awards)
+RANKED_BALLOTS_FROM = 2022
 
 # names PFR spells differently from nflverse, which the cleanup below can't fix: PFR name -> nflverse name
 NAME_FIXES = {
     "Patrick Surtain II": "Pat Surtain II",
+    "Matt Judon": "Matthew Judon",
 }
+
+
+# group a position label so PFR and nflverse labels can be compared ("LOLB" and "OLB" -> "LB")
+def position_group(pos):
+    pos = str(pos or "").upper()
+    pos = pos[1:] if len(pos) > 2 and pos[0] in "LR" and pos[1:] not in ("B",) else pos
+    groups = {"QB": "QB", "RB": "RB", "FB": "RB", "HB": "RB", "WR": "WR", "TE": "TE",
+              "T": "OL", "OT": "OL", "G": "OL", "OG": "OL", "C": "OL", "OL": "OL",
+              "DE": "DL", "DT": "DL", "NT": "DL", "DL": "DL", "EDGE": "DL",
+              "LB": "LB", "ILB": "LB", "OLB": "LB", "MLB": "LB",
+              "CB": "DB", "S": "DB", "SS": "DB", "FS": "DB", "SAF": "DB", "DB": "DB"}
+    return groups.get(pos, pos)
 
 
 # read one season's copied text into a table of votes
@@ -40,9 +57,10 @@ def parse_awards_text(text, season):
         cells = [c.strip() for c in line.split("\t")]
         heading = line.strip()
 
-        # a heading starts a new award's table
-        if heading in AWARDS:
-            award, header = AWARDS[heading], None
+        # a heading starts a new award's table (older pages put the year in front, e.g. "2021 NFL AP MVP Voting")
+        match = next((code for name, code in AWARDS.items() if name in heading), None)
+        if match:
+            award, header = match, None
             continue
 
         # the column header row starts with "Rk"; the "Games / Passing" row above it is skipped
@@ -53,15 +71,36 @@ def parse_awards_text(text, season):
         # data rows start with a rank number
         if award and header and cells[0].isdigit():
             row = dict(zip(header, cells))
-            rows.append({"season": season, "award": award,
-                         **{new: row[old] for old, new in VOTE_COLUMNS.items()}})
+            record = {"season": season, "award": award}
+            for old, new in VOTE_COLUMNS.items():
+                if old in row:
+                    record[new] = row[old]
+            rows.append(record)
 
     votes = pd.DataFrame(rows)
 
-    # convert to numbers ("77.1%" -> 0.771)
-    votes["vote_share"] = pd.to_numeric(votes["vote_share"].str.rstrip("%")) / 100
-    for col in ["vote_rank", "vote_pts", "first_place_votes"]:
-        votes[col] = pd.to_numeric(votes[col])
+    # drop rows that aren't players (2022's MVP voting lists the Bills trainer, with no position)
+    votes = votes[votes["position_pfr"].fillna("").str.strip() != ""].copy()
+
+    # with one vote per voter, every vote was a first-place vote; on ranked ballots a blank means none
+    ranked = season >= RANKED_BALLOTS_FROM
+    if "first_place_votes" not in votes:
+        votes["first_place_votes"] = None
+    votes["first_place_votes"] = pd.to_numeric(votes["first_place_votes"], errors="coerce")
+    votes["vote_pts"] = pd.to_numeric(votes["vote_pts"], errors="coerce")
+    votes["first_place_votes"] = votes["first_place_votes"].fillna(0 if ranked else votes["vote_pts"])
+    votes["ranked_ballot"] = int(ranked)
+
+    # copies that kept PFR's links look like "[Aaron Rodgers](.../players/R/RodgAa00.htm)":
+    # keep the name, and save the PFR id from the link
+    links = votes["player_name"].str.extract(r"^\[(?P<name>.+?)\]\((?P<url>[^)]*)\)$")
+    votes["pfr_id"] = links["url"].str.extract(r"/players/\w/([^/]+)\.htm", expand=False)
+    votes["player_name"] = links["name"].fillna(votes["player_name"])
+    votes["team"] = votes["team"].str.replace(r"^\[(.+?)\]\(.*\)$", r"\1", regex=True)
+
+    # convert to numbers ("77.1%" -> 0.771); a few rows have blank points or share, which become empty
+    votes["vote_share"] = pd.to_numeric(votes["vote_share"].str.rstrip("%"), errors="coerce") / 100
+    votes["vote_rank"] = pd.to_numeric(votes["vote_rank"], errors="coerce")
     return votes
 
 
@@ -73,24 +112,40 @@ def clean_name(name):
     return " ".join(name.split())
 
 
-# match each vote-getter to a player_id using the players who played that season
+# match each vote-getter to a player_id: by PFR id when the copy has links, otherwise by name
+# among the players on that season's rosters
 def add_player_ids(votes, conn):
+    # 1) PFR id -> player_id, using the crosswalk saved by load_pbp.py
+    ids = pd.read_sql("SELECT pfr_id, player_id FROM player_ids", conn)
+    votes = votes.merge(ids, on="pfr_id", how="left")
+
+    # 2) name -> player_id, only for players on a roster that season
     players = pd.read_sql("""
-        SELECT DISTINCT player_id, player_display_name
-        FROM player_stats_raw
-        WHERE player_id IS NOT NULL
+        SELECT DISTINCT r.season, p.player_id, p.player_display_name, p.position
+        FROM rosters r
+        JOIN player_stats_raw p ON p.player_id = r.player_id
     """, conn)
     players["key"] = players["player_display_name"].apply(clean_name)
-
-    # names shared by two players that season can't be matched safely, so flag them instead
-    counts = players["key"].value_counts()
-    shared = set(counts[counts > 1].index)
-    players = players[~players["key"].isin(shared)]
+    players["group"] = players["position"].apply(position_group)
+    players = players.drop_duplicates(subset=["season", "player_id"])
 
     votes["key"] = votes["player_name"].apply(clean_name)
-    votes = votes.merge(players[["key", "player_id"]], on="key", how="left")
-    votes["shared_name"] = votes["key"].isin(shared)
-    return votes.drop(columns="key")
+    votes["group"] = votes["position_pfr"].apply(position_group)
+
+    # names unique in that season match on the name alone
+    counts = players.groupby(["season", "key"])["player_id"].transform("nunique")
+    unique = players[counts == 1][["season", "key", "player_id"]].rename(columns={"player_id": "name_match"})
+    votes = votes.merge(unique, on=["season", "key"], how="left")
+
+    # names shared by two players that season (e.g. Lamar Jackson QB and CB) also need the position group to match
+    shared = players[counts > 1]
+    pos_counts = shared.groupby(["season", "key", "group"])["player_id"].transform("nunique")
+    by_position = shared[pos_counts == 1][["season", "key", "group", "player_id"]].rename(columns={"player_id": "pos_match"})
+    votes = votes.merge(by_position, on=["season", "key", "group"], how="left")
+
+    votes["shared_name"] = votes["key"].isin(set(shared["key"])) & votes["pos_match"].isna()
+    votes["player_id"] = votes["player_id"].fillna(votes["name_match"]).fillna(votes["pos_match"])
+    return votes.drop(columns=["key", "group", "name_match", "pos_match"])
 
 
 if __name__ == "__main__":

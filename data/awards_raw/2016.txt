@@ -1,0 +1,36 @@
+2016 Awards Voting
+NFL AP MVP Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	QB	[Matt Ryan](https://www.pro-football-reference.com/players/R/RyanMa00.htm)	ATL	25.0	50%
+2	QB	[Tom Brady](https://www.pro-football-reference.com/players/B/BradTo00.htm)	NWE	10.0	20%
+3	QB	[Derek Carr](https://www.pro-football-reference.com/players/C/CarrDe02.htm)	OAK	6.0	12%
+4	RB	[Ezekiel Elliott](https://www.pro-football-reference.com/players/E/ElliEz00.htm)	DAL	6.0	12%
+5	QB	[Aaron Rodgers](https://www.pro-football-reference.com/players/R/RodgAa00.htm)	GNB	2.0	4%
+6	QB	[Dak Prescott](https://www.pro-football-reference.com/players/P/PresDa01.htm)	DAL	1.0	2%
+NFL AP Offensive Player of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	QB	[Matt Ryan](https://www.pro-football-reference.com/players/R/RyanMa00.htm)	ATL	15.5	31%
+2	QB	[Aaron Rodgers](https://www.pro-football-reference.com/players/R/RodgAa00.htm)	GNB	11.0	22%
+3	RB	[David Johnson](https://www.pro-football-reference.com/players/J/JohnDa08.htm)	ARI	8.0	16%
+4	QB	[Tom Brady](https://www.pro-football-reference.com/players/B/BradTo00.htm)	NWE	7.0	14%
+5	RB	[Ezekiel Elliott](https://www.pro-football-reference.com/players/E/ElliEz00.htm)	DAL	5.5	11%
+6	RB	[Le'Veon Bell](https://www.pro-football-reference.com/players/B/BellLe00.htm)	PIT	1.0	2%
+7	QB	[Drew Brees](https://www.pro-football-reference.com/players/B/BreeDr00.htm)	NOR	1.0	2%
+8	QB	[Derek Carr](https://www.pro-football-reference.com/players/C/CarrDe02.htm)	OAK	1.0	2%
+NFL AP Defensive Player of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	RDE	[Khalil Mack](https://www.pro-football-reference.com/players/M/MackKh00.htm)	OAK	18.0	36%
+2	LOLB	[Von Miller](https://www.pro-football-reference.com/players/M/MillVo00.htm)	DEN	17.0	34%
+3	SS	[Landon Collins](https://www.pro-football-reference.com/players/C/CollLa00.htm)	NYG	9.0	18%
+4	LDT	[Aaron Donald](https://www.pro-football-reference.com/players/D/DonaAa00.htm)	LAR	3.0	6%
+5	RLB	[Sean Lee](https://www.pro-football-reference.com/players/L/LeexSe99.htm)	DAL	2.0	4%
+6	SS	[Eric Berry](https://www.pro-football-reference.com/players/B/BerrEr99.htm)	KAN	1.0	2%
+NFL AP Offensive Rookie of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	QB	[Dak Prescott](https://www.pro-football-reference.com/players/P/PresDa01.htm)	DAL	28.5	57%
+2	RB	[Ezekiel Elliott](https://www.pro-football-reference.com/players/E/ElliEz00.htm)	DAL	21.5	43%
+NFL AP Defensive Rookie of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	LDE	[Joey Bosa](https://www.pro-football-reference.com/players/B/BosaJo00.htm)	SDG	37.0	74%
+2	RCB	[Jalen Ramsey](https://www.pro-football-reference.com/players/R/RamsJa00.htm)	JAX	10.0	20%
+3	RILB	[Deion Jones](https://www.pro-football-reference.com/players/J/JoneDe01.htm)	ATL	3.0	6%

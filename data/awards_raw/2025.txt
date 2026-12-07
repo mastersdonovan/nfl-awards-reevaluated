@@ -1,0 +1,97 @@
+2025 Awards Voting
+2024
+NFL AP MVP Voting 
+Share & Export
+Modify, Export & Share Table
+Get as Excel Workbook
+Get table as CSV (for Excel)
+Get Link to Table
+About Sharing Tools
+Video: SR Sharing Tools & How-to
+Video: Stats Table Tips & Tricks
+Data Usage Terms
+Glossary
+Games	Passing	Rushing	Receiving			
+Rk	Pos	Player	Tm	Vote Pts	1st Place	Share	G	GS	Cmp	Att	Yds	TD	Int	Att	Yds	TD	Rec	Yds	TD	Solo	Sk	Int
+1	QB	Matthew Stafford	Los Angeles Rams	366.0	24	73.2%	17	17	388	597	4707	46	8	29	1	0	0	0	0	0	0.0	0
+2	QB	Drake Maye	New England Patriots	361.0	23	72.2%	17	17	354	492	4394	31	8	103	450	4	1	2	0	0	0.0	0
+3	QB	Josh Allen	Buffalo Bills	91.0	2	18.2%	17	17	319	460	3668	25	10	112	579	14	0	0	0	0	0.0	0
+4	RB	Christian McCaffrey	San Francisco 49ers	71.0	0	14.2%	17	17	0	1	0	0	0	311	1202	10	102	924	7	0	0.0	0
+5	QB	Trevor Lawrence	Jacksonville Jaguars	49.0	0	9.8%	17	17	341	560	4007	29	12	82	359	9	0	0	0	0	0.0	0
+6	QB	Justin Herbert	Los Angeles Chargers		1		16	16	340	512	3727	26	13	83	498	2	0	0	0	0	0.0	0
+NFL AP Offensive Player of the Year Voting 
+Share & Export
+Modify, Export & Share Table
+Get as Excel Workbook
+Get table as CSV (for Excel)
+Get Link to Table
+About Sharing Tools
+Video: SR Sharing Tools & How-to
+Video: Stats Table Tips & Tricks
+Data Usage Terms
+Glossary
+Games	Passing	Rushing	Receiving
+Rk	Pos	Player	Tm	Vote Pts	1st Place	Share	G	GS	Cmp	Att	Yds	TD	Int	Att	Yds	TD	Rec	Yds	TD
+1	WR	Jaxon Smith-Njigba	Seattle Seahawks	272.0	14	54.4%	17	17	0	0	0	0	0	7	36	0	119	1793	10
+2	RB	Christian McCaffrey	San Francisco 49ers	223.0	12	44.6%	17	17	0	1	0	0	0	311	1202	10	102	924	7
+3	WR	Puka Nacua	Los Angeles Rams	170.0	8	34%	16	15	0	0	0	0	0	10	105	1	129	1715	10
+4	RB	Bijan Robinson	Atlanta Falcons	168.0	6	33.6%	17	17	0	0	0	0	0	287	1478	7	79	820	4
+5	QB	Drake Maye	New England Patriots	58.0	5	11.6%	17	17	354	492	4394	31	8	103	450	4	1	2	0
+6	QB	Josh Allen	Buffalo Bills		1		17	17	319	460	3668	25	10	112	579	14	0	0	0
+7	TE	Trey McBride	Arizona Cardinals		1		17	17	0	0	0	0	0	0	0	0	126	1239	11
+8	QB	Matthew Stafford	Los Angeles Rams		3		17	17	388	597	4707	46	8	29	1	0	0	0	0
+NFL AP Defensive Player of the Year Voting 
+Share & Export
+Modify, Export & Share Table
+Get as Excel Workbook
+Get table as CSV (for Excel)
+Get Link to Table
+About Sharing Tools
+Video: SR Sharing Tools & How-to
+Video: Stats Table Tips & Tricks
+Data Usage Terms
+Glossary
+Games	Tackles		Def Interceptions
+Rk	Pos	Player	Tm	Vote Pts	1st Place	Share	G	GS	Solo	Ast	Sk	Int	Yds	TD
+1	DE	Myles Garrett	Cleveland Browns	500.0	50	100%	17	17	43	17	23.0	0	0	0
+2	DE	Will Anderson	Houston Texans	177.0	0	35.4%	17	17	35	19	12.0	0	0	0
+3	DL	Micah Parsons	Green Bay Packers	63.0	0	12.6%	14	13	19	22	12.5	0	0	0
+4	LB	Nik Bonitto	Denver Broncos	52.0	0	10.4%	17	16	31	15	14.0	0	0	0
+5	DE	Aidan Hutchinson	Detroit Lions	42.0	0	8.4%	17	17	36	18	14.5	1	58	0
+NFL AP Offensive Rookie of the Year Voting 
+Share & Export
+Modify, Export & Share Table
+Get as Excel Workbook
+Get table as CSV (for Excel)
+Get Link to Table
+About Sharing Tools
+Video: SR Sharing Tools & How-to
+Video: Stats Table Tips & Tricks
+Data Usage Terms
+Glossary
+Games	Passing	Rushing	Receiving
+Rk	Pos	Player	Tm	Vote Pts	1st Place	Share	G	GS	Cmp	Att	Yds	TD	Int	Att	Yds	TD	Rec	Yds	TD
+1	WR	Tetairoa McMillan	Carolina Panthers	445.0	41	89%	17	17	0	0	0	0	0	0	0	0	70	1014	7
+2	QB	Tyler Shough	New Orleans Saints	168.0	5	33.6%	11	9	221	327	2384	10	6	45	186	3	0	0	0
+3	RB	TreVeyon Henderson	New England Patriots	111.0	1	22.2%	17	4	0	0	0	0	0	180	911	9	35	221	1
+4	QB	Jaxson Dart	New York Giants	88.0	1	17.6%	14	12	216	339	2272	15	5	86	487	9	0	0	0
+5	WR	Emeka Egbuka	Tampa Bay Buccaneers	66.0	0	13.2%	17	13	0	0	0	0	0	2	9	0	63	938	6
+6	G	Grey Zabel	Seattle Seahawks		2		17	17	0	0	0	0	0	0	0	0	0	0	0
+NFL AP Defensive Rookie of the Year Voting 
+Share & Export
+Modify, Export & Share Table
+Get as Excel Workbook
+Get table as CSV (for Excel)
+Get Link to Table
+About Sharing Tools
+Video: SR Sharing Tools & How-to
+Video: Stats Table Tips & Tricks
+Data Usage Terms
+Glossary
+Games	Tackles		Def Interceptions
+Rk	Pos	Player	Tm	Vote Pts	1st Place	Share	G	GS	Solo	Ast	Sk	Int	Yds	TD
+1	LB	Carson Schwesinger	Cleveland Browns	441.0	40	88.2%	16	16	67	89	2.5	2	16	0
+2	S	Nick Emmanwori	Seattle Seahawks	199.0	7	39.8%	14	11	56	25	2.5	1	0	0
+3	DE	James Pearce	Atlanta Falcons	173.0	2	34.6%	17	3	17	9	10.5	0	0	0
+4	S	Xavier Watts	Atlanta Falcons	102.0	1	20.4%	17	17	59	37	0.0	5	32	0
+5	LB	Abdul Carter	New York Giants	72.0	0	14.4%	17	6	25	18	4.0	0	0	0

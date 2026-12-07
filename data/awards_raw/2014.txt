@@ -1,0 +1,31 @@
+2014 Awards Voting
+NFL AP MVP Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	QB	[Aaron Rodgers](https://www.pro-football-reference.com/players/R/RodgAa00.htm)	GNB	31.0	62%
+2	LDE	[J.J. Watt](https://www.pro-football-reference.com/players/W/WattJ.00.htm)	HOU	13.0	26%
+3	RB	[DeMarco Murray](https://www.pro-football-reference.com/players/M/MurrDe00.htm)	DAL	2.0	4%
+4	QB	[Tony Romo](https://www.pro-football-reference.com/players/R/RomoTo00.htm)	DAL	2.0	4%
+5	QB	[Tom Brady](https://www.pro-football-reference.com/players/B/BradTo00.htm)	NWE	1.0	2%
+6	MLB	[Bobby Wagner](https://www.pro-football-reference.com/players/W/WagnBo00.htm)	SEA	1.0	2%
+NFL AP Offensive Player of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	RB	[DeMarco Murray](https://www.pro-football-reference.com/players/M/MurrDe00.htm)	DAL	26.0	52%
+2	QB	[Aaron Rodgers](https://www.pro-football-reference.com/players/R/RodgAa00.htm)	GNB	15.0	30%
+3	WR	[Antonio Brown](https://www.pro-football-reference.com/players/B/BrowAn04.htm)	PIT	5.0	10%
+4	RB	[Le'Veon Bell](https://www.pro-football-reference.com/players/B/BellLe00.htm)	PIT	2.0	4%
+5	TE	[Rob Gronkowski](https://www.pro-football-reference.com/players/G/GronRo00.htm)	NWE	1.0	2%
+6	QB	[Tony Romo](https://www.pro-football-reference.com/players/R/RomoTo00.htm)	DAL	1.0	2%
+NFL AP Defensive Player of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	LDE	[J.J. Watt](https://www.pro-football-reference.com/players/W/WattJ.00.htm)	HOU	50.0	100%
+NFL AP Offensive Rookie of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	WR	[Odell Beckham Jr.](https://www.pro-football-reference.com/players/B/BeckOd00.htm)	NYG	42.0	84%
+2	RG	[Zack Martin](https://www.pro-football-reference.com/players/M/MartZa00.htm)	DAL	7.0	14%
+3	WR	[Mike Evans](https://www.pro-football-reference.com/players/E/EvanMi00.htm)	TAM	1.0	2%
+NFL AP Defensive Rookie of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	LDT	[Aaron Donald](https://www.pro-football-reference.com/players/D/DonaAa00.htm)	STL	25.0	50%
+2	LILB	[C.J. Mosley](https://www.pro-football-reference.com/players/M/MoslC.00.htm)	BAL	18.0	36%
+3	RLB	[Khalil Mack](https://www.pro-football-reference.com/players/M/MackKh00.htm)	OAK	6.0	12%
+4	RILB	[Chris Borland](https://www.pro-football-reference.com/players/B/BorlCh00.htm)	SFO	1.0	2%

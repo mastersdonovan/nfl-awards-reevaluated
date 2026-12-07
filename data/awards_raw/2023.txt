@@ -1,0 +1,114 @@
+2023 Awards Voting
+2022 2024
+NFL AP MVP Voting 
+Share & Export
+Modify, Export & Share Table
+Get as Excel Workbook
+Get table as CSV (for Excel)
+Get Link to Table
+About Sharing Tools
+Video: SR Sharing Tools & How-to
+Video: Stats Table Tips & Tricks
+Data Usage Terms
+Glossary
+Games	Passing	Rushing	Receiving			
+Rk	Pos	Player	Tm	Vote Pts	1st Place	Share	G	GS	Cmp	Att	Yds	TD	Int	Att	Yds	TD	Rec	Yds	TD	Solo	Sk	Int
+1	QB	Lamar Jackson	Baltimore Ravens	493.0	49	98.6%	16	16	307	457	3678	24	7	148	821	5	0	0	0	0	0.0	0
+2	QB	Dak Prescott	Dallas Cowboys	152.0	0	30.4%	17	17	410	590	4516	36	9	55	242	2	0	0	0	0	0.0	0
+3	RB	Christian McCaffrey	San Francisco 49ers	147.0	0	29.4%	16	16	0	0	0	0	0	272	1459	14	67	564	7	0	0.0	0
+4	QB	Brock Purdy	San Francisco 49ers	97.0	0	19.4%	16	16	308	444	4280	31	11	39	144	2	0	0	0	0	0.0	0
+5	QB	Josh Allen	Buffalo Bills	80.0	1	16%	17	17	385	579	4306	29	18	111	524	15	0	0	0	0	0.0	0
+6	WR	Tyreek Hill	Miami Dolphins	60.0	0	12%	16	16	0	0	0	0	0	6	15	0	119	1799	13	0	0.0	0
+7	QB	Patrick Mahomes	Kansas City Chiefs	12.0	0	2.4%	16	16	401	597	4183	27	14	75	389	0	0	0	0	0	0.0	0
+8	QB	Matthew Stafford	Los Angeles Rams	4.0	0	0.8%	15	15	326	521	3965	24	11	21	65	0	0	0	0	0	0.0	0
+9	QB	C.J. Stroud	Houston Texans	4.0	0	0.8%	15	15	319	499	4108	23	5	39	167	3	1	0	0	0	0.0	0
+10	DE	Myles Garrett	Cleveland Browns	1.0	0	0.2%	16	16	0	0	0	0	0	0	0	0	0	0	0	33	14.0	0
+NFL AP Offensive Player of the Year Voting 
+Share & Export
+Modify, Export & Share Table
+Get as Excel Workbook
+Get table as CSV (for Excel)
+Get Link to Table
+About Sharing Tools
+Video: SR Sharing Tools & How-to
+Video: Stats Table Tips & Tricks
+Data Usage Terms
+Glossary
+Games	Passing	Rushing	Receiving
+Rk	Pos	Player	Tm	Vote Pts	1st Place	Share	G	GS	Cmp	Att	Yds	TD	Int	Att	Yds	TD	Rec	Yds	TD
+1	RB	Christian McCaffrey	San Francisco 49ers	222.0	39	88.8%	16	16	0	0	0	0	0	272	1459	14	67	564	7
+2	WR	Tyreek Hill	Miami Dolphins	139.0	7	55.6%	16	16	0	0	0	0	0	6	15	0	119	1799	13
+3	WR	CeeDee Lamb	Dallas Cowboys	45.0	1	18%	17	17	0	0	0	0	0	14	113	2	135	1749	12
+4	QB	Lamar Jackson	Baltimore Ravens	32.0	2	12.8%	16	16	307	457	3678	24	7	148	821	5	0	0	0
+5	QB	Dak Prescott	Dallas Cowboys	5.0	0	2%	17	17	410	590	4516	36	9	55	242	2	0	0	0
+6	QB	Josh Allen	Buffalo Bills	3.0	0	1.2%	17	17	385	579	4306	29	18	111	524	15	0	0	0
+7	QB	Brock Purdy	San Francisco 49ers	3.0	0	1.2%	16	16	308	444	4280	31	11	39	144	2	0	0	0
+8	RB	Travis Etienne	Jacksonville Jaguars	1.0	0	0.4%	17	17	0	0	0	0	0	267	1008	11	58	476	1
+NFL AP Defensive Player of the Year Voting 
+Share & Export
+Modify, Export & Share Table
+Get as Excel Workbook
+Get table as CSV (for Excel)
+Get Link to Table
+About Sharing Tools
+Video: SR Sharing Tools & How-to
+Video: Stats Table Tips & Tricks
+Data Usage Terms
+Glossary
+Games	Tackles		Def Interceptions
+Rk	Pos	Player	Tm	Vote Pts	1st Place	Share	G	GS	Solo	Ast	Sk	Int	Yds	TD
+1	DE	Myles Garrett	Cleveland Browns	165.0	23	66%	16	16	33	9	14.0	0	0	0
+2	LB	T.J. Watt	Pittsburgh Steelers	140.0	19	56%	17	17	48	20	19.0	1	24	0
+3	LB	Micah Parsons	Dallas Cowboys	89.0	7	35.6%	17	17	36	28	14.0	0	0	0
+4	DE	Maxx Crosby	Las Vegas Raiders	21.0	0	8.4%	17	17	55	35	14.5	0	0	0
+5	CB	DaRon Bland	Dallas Cowboys	14.0	1	5.6%	17	15	53	16	0.0	9	209	5
+6	LB	Fred Warner	San Francisco 49ers	7.0	0	2.8%	17	17	82	50	2.5	4	66	0
+7	S	Antoine Winfield Jr.	Tampa Bay Buccaneers	7.0	0	2.8%	17	17	76	46	6.0	3	28	0
+8	LB	Roquan Smith	Baltimore Ravens	4.0	0	1.6%	16	16	84	74	1.5	1	30	0
+9	DL	Dexter Lawrence	New York Giants	1.0	0	0.4%	16	16	32	21	4.5	0	0	0
+10	LB	Khalil Mack	Los Angeles Chargers	1.0	0	0.4%	17	17	57	17	17.0	0	0	0
+11	DT	Nnamdi Madubuike	Baltimore Ravens	1.0	0	0.4%	17	17	38	18	13.0	0	0	0
+NFL AP Offensive Rookie of the Year Voting 
+Share & Export
+Modify, Export & Share Table
+Get as Excel Workbook
+Get table as CSV (for Excel)
+Get Link to Table
+About Sharing Tools
+Video: SR Sharing Tools & How-to
+Video: Stats Table Tips & Tricks
+Data Usage Terms
+Glossary
+Games	Passing	Rushing	Receiving
+Rk	Pos	Player	Tm	Vote Pts	1st Place	Share	G	GS	Cmp	Att	Yds	TD	Int	Att	Yds	TD	Rec	Yds	TD
+1	QB	C.J. Stroud	Houston Texans	246.0	48	98.4%	15	15	319	499	4108	23	5	39	167	3	1	0	0
+2	WR	Puka Nacua	Los Angeles Rams	154.0	2	61.6%	17	17	0	0	0	0	0	12	89	0	105	1486	6
+3	TE	Sam LaPorta	Detroit Lions	40.0	0	16%	17	14	0	0	0	0	0	1	4	0	86	889	10
+4	RB	Jahmyr Gibbs	Detroit Lions	4.0	0	1.6%	15	3	0	0	0	0	0	182	945	10	52	316	1
+5	RB	Bijan Robinson	Atlanta Falcons	3.0	0	1.2%	17	16	0	0	0	0	0	214	976	4	58	487	4
+6	WR	Zay Flowers	Baltimore Ravens	1.0	0	0.4%	16	16	0	0	0	0	0	8	56	1	77	858	5
+7	WR	Jayden Reed	Green Bay Packers	1.0	0	0.4%	16	13	0	0	0	0	0	11	119	2	64	793	8
+8	WR	Rashee Rice	Kansas City Chiefs	1.0	0	0.4%	16	8	0	0	0	0	0	1	-3	0	79	938	7
+NFL AP Defensive Rookie of the Year Voting 
+Share & Export
+Modify, Export & Share Table
+Get as Excel Workbook
+Get table as CSV (for Excel)
+Get Link to Table
+About Sharing Tools
+Video: SR Sharing Tools & How-to
+Video: Stats Table Tips & Tricks
+Data Usage Terms
+Glossary
+Games	Tackles		Def Interceptions
+Rk	Pos	Player	Tm	Vote Pts	1st Place	Share	G	GS	Solo	Ast	Sk	Int	Yds	TD
+1	DE	Will Anderson	Houston Texans	151.0	16	60.4%	15	13	29	16	7.0	0	0	0
+2	DT	Jalen Carter	Philadelphia Eagles	122.0	14	48.8%	16	1	20	13	6.0	0	0	0
+3	NT	Kobie Turner	Los Angeles Rams	95.0	14	38%	17	4	29	28	9.0	0	0	0
+4	CB	Devon Witherspoon	Seattle Seahawks	57.0	4	22.8%	14	13	56	23	3.0	1	97	1
+5	DB	Brian Branch	Detroit Lions	6.0	0	2.4%	15	9	50	24	1.0	3	63	1
+6	LB	YaYa Diaby	Tampa Bay Buccaneers	6.0	1	2.4%	17	7	25	13	7.5	0	0	0
+7	CB	Joey Porter Jr.	Pittsburgh Steelers	6.0	1	2.4%	17	11	32	11	0.0	1	0	0
+8	LB	Jack Campbell	Detroit Lions	3.0	0	1.2%	17	12	52	43	2.0	0	0	0
+9	LB	Byron Young	Los Angeles Rams	3.0	0	1.2%	17	16	42	19	8.0	0	0	0
+10	DL	Calijah Kancey	Tampa Bay Buccaneers	1.0	0	0.4%	14	14	19	7	4.0	0	0	0

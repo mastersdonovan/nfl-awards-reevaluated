@@ -1,0 +1,45 @@
+2021 NFL AP MVP Voting 
+Share & Export
+Modify, Export & Share Table
+Get as Excel Workbook
+Get table as CSV (for Excel)
+Get Link to Table
+About Sharing Tools
+[Video: SR Sharing Tools & How-to](https://www.youtube.com/watch?v=MWapXbaWs_U&feature=youtu.be)
+[Video: Stats Table Tips & Tricks](https://www.youtube.com/watch?v=JkDLV0roT14&feature=youtu.be)
+[Data Usage Terms](https://www.sports-reference.com/data_use.html)
+GlossaryScroll Right For More Stats · Switch to Widescreen View
+Games	Passing	Rushing	Receiving			
+Rk	Pos	Player	Tm	Votes	Share	G	GS	Cmp	Att	Yds	TD	Int	Att	Yds	TD	Rec	Yds	TD	Solo	Sk	Int
+1	QB	[Aaron Rodgers](https://www.pro-football-reference.com/players/R/RodgAa00.htm)	[Green Bay Packers](https://www.pro-football-reference.com/teams/gnb/2021.htm)	39.0	78%	16	16	366	531	4115	37	4	33	101	3	1	-4	0	0	0.0	0
+2	QB	[Tom Brady](https://www.pro-football-reference.com/players/B/BradTo00.htm)	[Tampa Bay Buccaneers](https://www.pro-football-reference.com/teams/tam/2021.htm)	10.0	20%	17	17	485	719	5316	43	12	28	81	2	0	0	0	0	0.0	0
+3	WR	[Cooper Kupp](https://www.pro-football-reference.com/players/K/KuppCo00.htm)	[Los Angeles Rams](https://www.pro-football-reference.com/teams/ram/2021.htm)	1.0	2%	17	17	0	1	0	0	0	4	18	0	145	1947	16	1	0.0	0
+NFL AP Offensive Player of the Year Voting 
+Share & Export
+Glossary
+Games	Passing	Rushing	Receiving
+Rk	Pos	Player	Tm	Votes	Share	G	GS	Cmp	Att	Yds	TD	Int	Att	Yds	TD	Rec	Yds	TD
+1	WR	[Cooper Kupp](https://www.pro-football-reference.com/players/K/KuppCo00.htm)	[Los Angeles Rams](https://www.pro-football-reference.com/teams/ram/2021.htm)	35.0	70%	17	17	0	1	0	0	0	4	18	0	145	1947	16
+2	RB	[Jonathan Taylor](https://www.pro-football-reference.com/players/T/TaylJo02.htm)	[Indianapolis Colts](https://www.pro-football-reference.com/teams/clt/2021.htm)	10.0	20%	17	17	0	0	0	0	0	332	1811	18	40	360	2
+3	QB	[Tom Brady](https://www.pro-football-reference.com/players/B/BradTo00.htm)	[Tampa Bay Buccaneers](https://www.pro-football-reference.com/teams/tam/2021.htm)	3.0	6%	17	17	485	719	5316	43	12	28	81	2	0	0	0
+4	QB	[Aaron Rodgers](https://www.pro-football-reference.com/players/R/RodgAa00.htm)	[Green Bay Packers](https://www.pro-football-reference.com/teams/gnb/2021.htm)	2.0	4%	16	16	366	531	4115	37	4	33	101	3	1	-4	0
+NFL AP Defensive Player of the Year Voting 
+Glossary
+Games	Tackles		Def Interceptions
+Rk	Pos	Player	Tm	Votes	Share	G	GS	Solo	Ast	Sk	Int	Yds	TD
+1	LB	[T.J. Watt](https://www.pro-football-reference.com/players/W/WattT.00.htm)	[Pittsburgh Steelers](https://www.pro-football-reference.com/teams/pit/2021.htm)	42.0	84%	15	15	48	16	22.5	0	0	0
+2	LB	[Micah Parsons](https://www.pro-football-reference.com/players/P/ParsMi00.htm)	[Dallas Cowboys](https://www.pro-football-reference.com/teams/dal/2021.htm)	5.0	10%	16	16	64	20	13.0	0	0	0
+3	DT	[Aaron Donald](https://www.pro-football-reference.com/players/D/DonaAa00.htm)	[Los Angeles Rams](https://www.pro-football-reference.com/teams/ram/2021.htm)	3.0	6%	17	17	38	46	12.5	0	0	0
+NFL AP Offensive Rookie of the Year Voting 
+Glossary
+Games	Passing	Rushing	Receiving
+Rk	Pos	Player	Tm	Votes	Share	G	GS	Cmp	Att	Yds	TD	Int	Att	Yds	TD	Rec	Yds	TD
+1	WR	[Ja'Marr Chase](https://www.pro-football-reference.com/players/C/ChasJa00.htm)	[Cincinnati Bengals](https://www.pro-football-reference.com/teams/cin/2021.htm)	42.0	84%	17	17	0	0	0	0	0	7	21	0	81	1455	13
+2	QB	[Mac Jones](https://www.pro-football-reference.com/players/J/JoneMa05.htm)	[New England Patriots](https://www.pro-football-reference.com/teams/nwe/2021.htm)	5.0	10%	17	17	352	521	3801	22	13	44	129	0	0	0	0
+3	OL	[Creed Humphrey](https://www.pro-football-reference.com/players/H/HumpCr00.htm)	[Kansas City Chiefs](https://www.pro-football-reference.com/teams/kan/2021.htm)	2.0	4%	17	17	0	0	0	0	0	0	0	0	0	0	0
+4	T	[Rashawn Slater](https://www.pro-football-reference.com/players/S/SlatRa00.htm)	[Los Angeles Chargers](https://www.pro-football-reference.com/teams/sdg/2021.htm)	1.0	2%	16	16	0	0	0	0	0	0	0	0	0	0	0
+NFL AP Defensive Rookie of the Year Voting 
+Glossary
+Games	Tackles		Def Interceptions
+Rk	Pos	Player	Tm	Votes	Share	G	GS	Solo	Ast	Sk	Int	Yds	TD
+1	LB	[Micah Parsons](https://www.pro-football-reference.com/players/P/ParsMi00.htm)	[Dallas Cowboys](https://www.pro-football-reference.com/teams/dal/2021.htm)	50.0	100%	16	16	64	20	13.0	0	0	0

@@ -1,0 +1,33 @@
+2015 Awards Voting
+NFL AP MVP Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	QB	[Cam Newton](https://www.pro-football-reference.com/players/N/NewtCa00.htm)	CAR	48.0	96%
+2	QB	[Tom Brady](https://www.pro-football-reference.com/players/B/BradTo00.htm)	NWE	1.0	2%
+3	QB	[Carson Palmer](https://www.pro-football-reference.com/players/P/PalmCa00.htm)	ARI	1.0	2%
+NFL AP Offensive Player of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	QB	[Cam Newton](https://www.pro-football-reference.com/players/N/NewtCa00.htm)	CAR	18.0	36%
+2	WR	[Antonio Brown](https://www.pro-football-reference.com/players/B/BrowAn04.htm)	PIT	10.0	20%
+3	QB	[Russell Wilson](https://www.pro-football-reference.com/players/W/WilsRu00.htm)	SEA	7.0	14%
+4	QB	[Tom Brady](https://www.pro-football-reference.com/players/B/BradTo00.htm)	NWE	6.0	12%
+5	QB	[Carson Palmer](https://www.pro-football-reference.com/players/P/PalmCa00.htm)	ARI	6.0	12%
+6	WR	[Julio Jones](https://www.pro-football-reference.com/players/J/JoneJu02.htm)	ATL	2.0	4%
+7	RB	[Adrian Peterson](https://www.pro-football-reference.com/players/P/PeteAd01.htm)	MIN	1.0	2%
+NFL AP Defensive Player of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	RDE	[J.J. Watt](https://www.pro-football-reference.com/players/W/WattJ.00.htm)	HOU	37.0	74%
+2	LDT	[Aaron Donald](https://www.pro-football-reference.com/players/D/DonaAa00.htm)	STL	7.0	14%
+3	MLB	[Luke Kuechly](https://www.pro-football-reference.com/players/K/KuecLu00.htm)	CAR	4.0	8%
+4	RCB	[Josh Norman](https://www.pro-football-reference.com/players/N/NormJo01.htm)	CAR	2.0	4%
+NFL AP Offensive Rookie of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	RB	[Todd Gurley](https://www.pro-football-reference.com/players/G/GurlTo01.htm)	STL	27.0	54%
+2	QB	[Jameis Winston](https://www.pro-football-reference.com/players/W/WinsJa00.htm)	TAM	17.0	34%
+3	WR	[Amari Cooper](https://www.pro-football-reference.com/players/C/CoopAm00.htm)	OAK	4.0	8%
+4	RB	[David Johnson](https://www.pro-football-reference.com/players/J/JohnDa08.htm)	ARI	1.0	2%
+5	WR	[Tyler Lockett](https://www.pro-football-reference.com/players/L/LockTy00.htm)	SEA	1.0	2%
+NFL AP Defensive Rookie of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	LCB	[Marcus Peters](https://www.pro-football-reference.com/players/P/PeteMa00.htm)	KAN	45.0	90%
+2	LCB	[Ronald Darby](https://www.pro-football-reference.com/players/D/DarbRo00.htm)	BUF	4.0	8%
+3	RDE	[Leonard Williams](https://www.pro-football-reference.com/players/W/WillLe02.htm)	NYJ	1.0	2%

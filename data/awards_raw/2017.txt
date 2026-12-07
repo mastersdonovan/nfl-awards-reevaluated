@@ -1,0 +1,32 @@
+2017 Awards Voting
+NFL AP MVP Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	QB	[Tom Brady](https://www.pro-football-reference.com/players/B/BradTo00.htm)	NWE	40.0	80%
+2	RB	[Todd Gurley](https://www.pro-football-reference.com/players/G/GurlTo01.htm)	LAR	8.0	16%
+3	QB	[Carson Wentz](https://www.pro-football-reference.com/players/W/WentCa00.htm)	PHI	2.0	4%
+NFL AP Offensive Player of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	RB	[Todd Gurley](https://www.pro-football-reference.com/players/G/GurlTo01.htm)	LAR	37.0	74%
+2	WR	[Antonio Brown](https://www.pro-football-reference.com/players/B/BrowAn04.htm)	PIT	8.0	16%
+3	QB	[Tom Brady](https://www.pro-football-reference.com/players/B/BradTo00.htm)	NWE	4.0	8%
+4	WR	[DeAndre Hopkins](https://www.pro-football-reference.com/players/H/HopkDe00.htm)	HOU	1.0	2%
+NFL AP Defensive Player of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	RDE	[Aaron Donald](https://www.pro-football-reference.com/players/D/DonaAa00.htm)	LAR	23.0	46%
+2	RDE	[Calais Campbell](https://www.pro-football-reference.com/players/C/CampCa99.htm)	JAX	17.0	34%
+3	LOLB	[Chandler Jones](https://www.pro-football-reference.com/players/J/JoneCh03.htm)	ARI	5.0	10%
+4	LDE	[Cameron Jordan](https://www.pro-football-reference.com/players/J/JordCa00.htm)	NOR	1.0	2%
+5	LDE	[DeMarcus Lawrence](https://www.pro-football-reference.com/players/L/LawrDe00.htm)	DAL	1.0	2%
+6	RCB	[Xavier Rhodes](https://www.pro-football-reference.com/players/R/RhodXa00.htm)	MIN	1.0	2%
+7	FS	[Harrison Smith](https://www.pro-football-reference.com/players/S/SmitHa00.htm)	MIN	1.0	2%
+8	MLB	[Bobby Wagner](https://www.pro-football-reference.com/players/W/WagnBo00.htm)	SEA	1.0	2%
+NFL AP Offensive Rookie of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	RB	[Alvin Kamara](https://www.pro-football-reference.com/players/K/KamaAl00.htm)	NOR	28.0	56%
+2	RB	[Kareem Hunt](https://www.pro-football-reference.com/players/H/HuntKa00.htm)	KAN	21.0	42%
+3	QB	[Deshaun Watson](https://www.pro-football-reference.com/players/W/WatsDe00.htm)	HOU	1.0	2%
+NFL AP Defensive Rookie of the Year Voting
+Rk	Pos	Player	Tm	Votes	Share
+1	RCB	[Marshon Lattimore](https://www.pro-football-reference.com/players/L/LattMa01.htm)	NOR	45.0	90%
+2	LCB	[Tre'Davious White](https://www.pro-football-reference.com/players/W/WhitTr01.htm)	BUF	4.0	8%
+3	MLB	[Reuben Foster](https://www.pro-football-reference.com/players/F/FostRe00.htm)	SFO	1.0	2%
