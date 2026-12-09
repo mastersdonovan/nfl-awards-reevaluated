@@ -14,6 +14,23 @@ STEPS = [
     ("position_tables", position_tables),
     ("candidates", candidates),
 ]
+def show(result):
+    for key, value in result.items():
+        if key == "step":
+            continue
+        elif key == "warnings":
+            for category, lines in value.items():
+                if lines:
+                   print(f"\t{category} ({len(lines)}):\n")
+                   for line in lines:
+                       print(f"\t\t{line}")              
+        elif isinstance(value, dict): 
+            print(f"\t{key}:")
+            for subkey, subvalue in value.items():
+                print(f"\t\t{subkey}: {subvalue}")
+        else: 
+            print(f"\t{key}: {value}")
+
 # run each step in order, stopping if any step fails
 for name, func in STEPS:
     print(f"Running {name}...")
@@ -22,7 +39,6 @@ for name, func in STEPS:
     except Exception as e:
         print(f"{name} failed with error: {e}")
         sys.exit(1) 
-    print(f"{name} completed: {result}")
+    show(result)
         
-def show(result): 
-    
+                

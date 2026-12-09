@@ -131,7 +131,7 @@ AWARD_QUERIES = [
 # build the pools, games cutoffs and award tables, then return a status dict for main.py
 def run():
     status = {"step": "candidates", "games_below_mean": GAMES_BELOW_MEAN,
-              "cutoffs": [], "candidates": {},
+              "cutoffs": {}, "candidates": {},
               "warnings": {"vote-getters not in a candidate table": []}}
 
     with sqlite3.connect(DB_PATH) as conn:
@@ -142,10 +142,10 @@ def run():
         for _, sql in AWARD_QUERIES:
             conn.executescript(sql)
 
-        # each season's games cutoff for veterans and rookies
-        for _, r in cutoffs.iterrows():
-            status["cutoffs"].append(
-                f"{r['season']} {r['player_group']}: mean {r['mean']:.2f}, cutoff {r['cutoff']} games")
+        # range of games cutoffs across seasons for rookies and veterans (every season is saved in games_cutoffs)
+        ranges = cutoffs.groupby("player_group")["cutoff"].agg(["min", "max"])
+        for group, r in ranges.iterrows():
+            status["cutoffs"][group] = f"{r['min']}-{r['max']} games"
 
         # size of each award table, how many vote-getters it caught, and how many winners
         for award in AWARDS:
@@ -178,8 +178,8 @@ def run():
 if __name__ == "__main__":
     result = run()
     print(f"Games cutoffs (mean - {result['games_below_mean']} game, rounded down):")
-    for line in result["cutoffs"]:
-        print(f"  {line}")
+    for group, cutoff_range in result["cutoffs"].items():
+        print(f"  {group}: {cutoff_range}")
 
     print()
     for table, counts in result["candidates"].items():
