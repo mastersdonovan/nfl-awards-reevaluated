@@ -3,7 +3,7 @@ import re
 import sqlite3
 import pandas as pd
 
-#establish the path to the database file (use the same seasons as load_pbp.py)
+# establish the path to the database file (use the same seasons as load_pbp.py)
 SEASONS = list(range(2012, 2026))
 DB_PATH = Path(__file__).resolve().parents[1] / "data" / "nfl.db"
 
@@ -20,7 +20,7 @@ AWARDS = {
     "NFL AP Defensive Rookie of the Year Voting": "DROY",
 }
 
-# columns to keep from each voting table (the stat columns repeat what build_tables computes)
+# columns to keep from each voting table (the stat columns repeat what position_tables.py computes)
 # before 2022 each voter named one player, so PFR shows "Votes" and has no "1st Place" column
 VOTE_COLUMNS = {"Rk": "vote_rank", "Pos": "position_pfr", "Player": "player_name",
                 "Tm": "team", "Vote Pts": "vote_pts", "Votes": "vote_pts",
@@ -41,10 +41,10 @@ def position_group(pos):
     pos = str(pos or "").upper()
     pos = pos[1:] if len(pos) > 2 and pos[0] in "LR" and pos[1:] not in ("B",) else pos
     groups = {"QB": "QB", "RB": "RB", "FB": "RB", "HB": "RB", "WR": "WR", "TE": "TE",
-              "T": "OL", "OT": "OL", "G": "OL", "OG": "OL", "C": "OL", "OL": "OL",
-              "DE": "DL", "DT": "DL", "NT": "DL", "DL": "DL", "EDGE": "DL",
-              "LB": "LB", "ILB": "LB", "OLB": "LB", "MLB": "LB",
-              "CB": "DB", "S": "DB", "SS": "DB", "FS": "DB", "SAF": "DB", "DB": "DB"}
+            "T": "OL", "OT": "OL", "G": "OL", "OG": "OL", "C": "OL", "OL": "OL",
+            "DE": "DL", "DT": "DL", "NT": "DL", "DL": "DL", "EDGE": "DL",
+            "LB": "LB", "ILB": "LB", "OLB": "LB", "MLB": "LB",
+            "CB": "DB", "S": "DB", "SS": "DB", "FS": "DB", "SAF": "DB", "DB": "DB"}
     return groups.get(pos, pos)
 
 
@@ -148,7 +148,9 @@ def add_player_ids(votes, conn):
     return votes.drop(columns=["key", "group", "name_match", "pos_match"])
 
 
-if __name__ == "__main__":
+# load every season's votes into award_votes and return a status dict for main.py
+def run():
+    status = {"step": "load_awards", "unmatched": []}
     with sqlite3.connect(DB_PATH) as conn:
         frames = []
         for season in SEASONS:
@@ -156,19 +158,26 @@ if __name__ == "__main__":
             if not path.exists():
                 raise SystemExit(f"Missing {path}. Copy the voting tables from PFR into it first.")
             frames.append(parse_awards_text(path.read_text(encoding="utf-8"), season))
-
         votes = add_player_ids(pd.concat(frames, ignore_index=True), conn)
+        status["votes"] = len(votes)
+
+        # list any vote-getters that couldn't be matched to a player id, so they can be added to NAME_FIXES
+        unmatched = votes[votes["player_id"].isna()]
+        for _, r in unmatched.iterrows():
+            reason = "name shared by two players" if r["shared_name"] else "name not found"
+            status["unmatched"].append(f"{r['season']} {r['award']}: {r['player_name']} ({reason})")
 
         # load the votes into the SQLite database
         votes.drop(columns="shared_name").to_sql("award_votes", conn, if_exists="replace", index=False)
 
-    print(f"Loaded {len(votes)} award votes into {DB_PATH}")
-    print(votes.groupby(["season", "award"]).size().to_string())
+    return status
 
-    # list any vote-getters that couldn't be matched to a player id, so they can be added to NAME_FIXES
-    unmatched = votes[votes["player_id"].isna()]
-    if len(unmatched):
-        print(f"\n{len(unmatched)} vote-getters had no player id match:")
-        for _, r in unmatched.iterrows():
-            reason = "name shared by two players" if r["shared_name"] else "name not found"
-            print(f"  {r['season']} {r['award']}: {r['player_name']} ({reason})")
+
+# run this step on its own for testing
+if __name__ == "__main__":
+    result = run()
+    print(f"Loaded {result['votes']} award votes")
+    if result["unmatched"]:
+        print("Unmatched vote-getters:")
+        for line in result["unmatched"]:
+            print(f"  {line}")

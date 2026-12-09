@@ -1,11 +1,10 @@
 from pathlib import Path
-import sqlite3 
-import nflreadpy as nrp 
+import sqlite3
+import nflreadpy as nrp
 
-#establish the path to the database file
+# establish the path to the database file
 SEASONS = list(range(2012, 2026))
 DB_PATH = Path(__file__).resolve().parents[1] / "data" / "nfl.db"
-DB_PATH.parent.mkdir(exist_ok=True)
 
 # define the columns to extract from the play-by-play data
 PBP_COLUMNS = [
@@ -28,35 +27,54 @@ PBP_COLUMNS = [
     "forced_fumble_player_1_player_id", "forced_fumble_player_2_player_id",
 ]
 
-pbp = nrp.load_pbp(SEASONS).select(PBP_COLUMNS).to_pandas()
-player_stats = nrp.load_player_stats(SEASONS).select([
-    "player_id", "player_display_name", "position", "team"
-]).to_pandas()
 
-# load each season's roster for years of experience (0 = rookie), renaming gsis_id to match player_id
-rosters = nrp.load_rosters(SEASONS).select([
-    "gsis_id", "season", "years_exp"
-]).to_pandas().rename(columns={"gsis_id": "player_id"})
+# download each nflverse dataset, load it into the database and return a status dict for main.py
+def run():
+    status = {"step": "load_pbp"}
 
-# drop roster rows without an id, and keep one row per player per season
-rosters = rosters.dropna(subset=["player_id"]).drop_duplicates(subset=["player_id", "season"])
+    # create the data folder only when the step runs, not when main.py imports this file
+    DB_PATH.parent.mkdir(exist_ok=True)
 
-# load snap counts for true games played (any offensive, defensive or special teams snap counts as a game)
-snap_counts = nrp.load_snap_counts(SEASONS).select([
-    "pfr_player_id", "season", "week", "game_type", "offense_snaps", "defense_snaps", "st_snaps"
-]).to_pandas()
+    pbp = nrp.load_pbp(SEASONS).select(PBP_COLUMNS).to_pandas()
+    player_stats = nrp.load_player_stats(SEASONS).select([
+        "player_id", "player_display_name", "position", "team"
+    ]).to_pandas()
 
-# snap counts use PFR ids, so save a table that matches PFR ids to the gsis ids used everywhere else
-player_ids = nrp.load_players().select(["pfr_id", "gsis_id"]).to_pandas()
-player_ids = player_ids.dropna().drop_duplicates(subset="pfr_id").rename(columns={"gsis_id": "player_id"})
+    # load each season's roster for years of experience (0 = rookie), renaming gsis_id to match player_id
+    rosters = nrp.load_rosters(SEASONS).select([
+        "gsis_id", "season", "years_exp"
+    ]).to_pandas().rename(columns={"gsis_id": "player_id"})
 
-# load the play-by-play data, player stats, rosters and snap counts into the SQLite database
-with sqlite3.connect(DB_PATH) as conn: 
-    pbp.to_sql("plays", conn, if_exists="replace", index=False)
-    player_stats.to_sql("player_stats_raw", conn, if_exists="replace", index=False)
-    rosters.to_sql("rosters", conn, if_exists="replace", index=False)
-    snap_counts.to_sql("snap_counts", conn, if_exists="replace", index=False)
-    player_ids.to_sql("player_ids", conn, if_exists="replace", index=False)
-    
-print(f"Loaded {len(pbp)} plays, {len(player_stats)} player stats, {len(rosters)} roster rows "
-      f"and {len(snap_counts)} snap count rows into {DB_PATH}")
+    # drop roster rows without an id, and keep one row per player per season
+    rosters = rosters.dropna(subset=["player_id"]).drop_duplicates(subset=["player_id", "season"])
+
+    # load snap counts for true games played (any offensive, defensive or special teams snap counts as a game)
+    snap_counts = nrp.load_snap_counts(SEASONS).select([
+        "pfr_player_id", "season", "week", "game_type", "offense_snaps", "defense_snaps", "st_snaps"
+    ]).to_pandas()
+
+    # snap counts use PFR ids, so save a table that matches PFR ids to the gsis ids used everywhere else
+    player_ids = nrp.load_players().select(["pfr_id", "gsis_id"]).to_pandas()
+    player_ids = player_ids.dropna().drop_duplicates(subset="pfr_id").rename(columns={"gsis_id": "player_id"})
+
+    # load the play-by-play data, player stats, rosters and snap counts into the SQLite database
+    with sqlite3.connect(DB_PATH) as conn:
+        pbp.to_sql("plays", conn, if_exists="replace", index=False)
+        player_stats.to_sql("player_stats_raw", conn, if_exists="replace", index=False)
+        rosters.to_sql("rosters", conn, if_exists="replace", index=False)
+        snap_counts.to_sql("snap_counts", conn, if_exists="replace", index=False)
+        player_ids.to_sql("player_ids", conn, if_exists="replace", index=False)
+
+    status["plays"] = len(pbp)
+    status["player_stats"] = len(player_stats)
+    status["roster_rows"] = len(rosters)
+    status["snap_count_rows"] = len(snap_counts)
+    status["player_ids"] = len(player_ids)
+    return status
+
+
+# run this step on its own for testing
+if __name__ == "__main__":
+    result = run()
+    print(f"Loaded {result['plays']} plays, {result['player_stats']} player stats, "
+          f"{result['roster_rows']} roster rows and {result['snap_count_rows']} snap count rows")
