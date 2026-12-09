@@ -156,7 +156,7 @@ def run():
         for season in SEASONS:
             path = RAW_DIR / f"{season}.txt"
             if not path.exists():
-                raise SystemExit(f"Missing {path}. Copy the voting tables from PFR into it first.")
+                raise FileNotFoundError(f"Missing {path}. Copy the voting tables from PFR into it first.")
             frames.append(parse_awards_text(path.read_text(encoding="utf-8"), season))
         votes = add_player_ids(pd.concat(frames, ignore_index=True), conn)
         status["votes"] = len(votes)
@@ -169,7 +169,6 @@ def run():
 
         # load the votes into the SQLite database
         votes.drop(columns="shared_name").to_sql("award_votes", conn, if_exists="replace", index=False)
-
     return status
 
 
