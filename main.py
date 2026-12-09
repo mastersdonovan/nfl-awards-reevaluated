@@ -14,6 +14,7 @@ STEPS = [
     ("position_tables", position_tables),
     ("candidates", candidates),
 ]
+# parse through the results, printing the step name, any warnings, and the key-value pairs in the result dict
 def show(result):
     for key, value in result.items():
         if key == "step":
