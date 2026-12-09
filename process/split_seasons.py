@@ -9,30 +9,34 @@ DB_PATH = Path(__file__).resolve().parents[1] / "data" / "nfl.db"
 # fixed seed so the split is the same every run
 SEED = 210
 
-# seasons with one vote per voter, and seasons with ranked ballots (from 2022)
-SINGLE_VOTE_SEASONS = list(range(2012, 2022))
-RANKED_SEASONS = list(range(2022, 2026))
+# divide seasons into unique eras, based on significant rule changes and the introduction of ranked ballots for awards
+ERAS = {
+    "2012-2017": list(range(2012, 2018)),
+    "2018-2021": list(range(2018, 2022)), 
+    "2022-2025": list(range(2022, 2026)),
+}
+TEST_PER_ERA = 1 
+VALIDATION_PER_ERA = 1
 
-
-# split the seasons into train, validation and test, save them to the database and return a status dict for main.py
+# split the seasons into train, validation and test, balanced across eras 
 def run():
-    # train gets 5 single-vote and 2 ranked seasons; the held-out seasons are split between test and validation
     rng = random.Random(SEED)
-    train = rng.sample(SINGLE_VOTE_SEASONS, 5) + rng.sample(RANKED_SEASONS, 2)
-    held_out = sorted(s for s in SINGLE_VOTE_SEASONS + RANKED_SEASONS if s not in train)
-    test = rng.sample(held_out, 3)
-    validation = [s for s in held_out if s not in test]
-
-    assert len(train) + len(validation) + len(test) == len(SINGLE_VOTE_SEASONS + RANKED_SEASONS)
-
+    splits = {"train": [], "validation": [], "test": []}
+    for seasons in ERAS.values():
+        #shuffle a copy so ERAS doesn't get modified
+        shuffled = rng.sample(seasons, len(seasons))
+        splits["test"] +=  shuffled[:TEST_PER_ERA]
+        splits["validation"] += shuffled[TEST_PER_ERA:TEST_PER_ERA + VALIDATION_PER_ERA]
+        splits["train"] += shuffled[TEST_PER_ERA + VALIDATION_PER_ERA:] 
+    all_seasons = [s for seasons in ERAS.values() for s in seasons]
+    assert sorted(sum(splits.values(), [])) == sorted(all_seasons), "split seasons do not cover every season exactly once"
     # save each split as its own table of seasons
-    splits = {"train": train, "validation": validation, "test": test}
     with sqlite3.connect(DB_PATH) as conn:
         for name, seasons in splits.items():
             table = pd.DataFrame({"season": seasons, "split": name})
             table.to_sql(f"{name}_seasons", conn, if_exists="replace", index=False)
-
-    return {"step": "split_seasons", **{name: sorted(seasons) for name, seasons in splits.items()}}
+            
+    return {"step": "split_seasons", **{name: sorted(seasons) for name, seasons in splits.items()}} 
 
 
 # run this step on its own for testing
