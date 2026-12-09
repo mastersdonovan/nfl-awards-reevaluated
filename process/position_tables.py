@@ -4,6 +4,7 @@ import sqlite3
 # establish the path to the database file
 DB_PATH = Path(__file__).resolve().parents[1] / "data" / "nfl.db"
 
+# a player needs at least this many games to get a row in a position table
 MIN_GAMES = 4
 
 # keep only regular-season pass and run plays (no playoffs, kneels or two-point attempts)
@@ -329,15 +330,26 @@ QUERIES = [
     ("db_season", db_sql),
 ]
 
-with sqlite3.connect(DB_PATH) as conn:
-    # run each query in order
-    for name, sql in QUERIES:
-        conn.executescript(sql)
-        print(f"Built {name}")
+# the position tables reported in the status
+POSITION_TABLES = ["qb_season", "rb_season", "receiver_season", "dl_season", "lb_season", "db_season"]
 
-    # print the row count of each position table
-    print(f"\nEligibility filter: at least {MIN_GAMES} games")
-    for table in ["qb_season", "rb_season", "receiver_season",
-                  "dl_season", "lb_season", "db_season"]:
-        n = conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
-        print(f"{table}: {n} rows")
+
+# build every view and table in QUERIES and return a status dict for main.py
+def run():
+    with sqlite3.connect(DB_PATH) as conn:
+        for _, sql in QUERIES:
+            conn.executescript(sql)
+
+        # row count of each position table
+        rows = {table: conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+                for table in POSITION_TABLES}
+
+    return {"step": "position_tables", "min_games": MIN_GAMES, "rows": rows}
+
+
+# run this step on its own for testing
+if __name__ == "__main__":
+    result = run()
+    print(f"Eligibility filter: at least {result['min_games']} games")
+    for table, n in result["rows"].items():
+        print(f"  {table}: {n} rows")

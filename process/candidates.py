@@ -127,45 +127,63 @@ AWARD_QUERIES = [
     ("droy_candidates", award_sql("DROY", "defense_pool", rookies_only=True)),
 ]
 
-with sqlite3.connect(DB_PATH) as conn:
-    # build the pools, then the games cutoffs (they need the pools), then the award tables
-    for name, sql in POOL_QUERIES:
-        conn.executescript(sql)
-        print(f"Built {name}")
+# build the pools, games cutoffs and award tables, then return a status dict for main.py
+def run():
+    status = {"step": "candidates", "games_below_mean": GAMES_BELOW_MEAN,
+              "cutoffs": [], "candidates": {}, "missing_vote_getters": []}
 
-    cutoffs = build_games_cutoffs(conn)
-    print("Built games_cutoffs")
+    with sqlite3.connect(DB_PATH) as conn:
+        # build the pools, then the games cutoffs (they need the pools), then the award tables
+        for _, sql in POOL_QUERIES:
+            conn.executescript(sql)
+        cutoffs = build_games_cutoffs(conn)
+        for _, sql in AWARD_QUERIES:
+            conn.executescript(sql)
 
-    for name, sql in AWARD_QUERIES:
-        conn.executescript(sql)
-        print(f"Built {name}")
+        # each season's games cutoff for veterans and rookies
+        for _, r in cutoffs.iterrows():
+            status["cutoffs"].append(
+                f"{r['season']} {r['player_group']}: mean {r['mean']:.2f}, cutoff {r['cutoff']} games")
 
-    # print each season's cutoffs
-    print(f"\nGames cutoffs (mean - {GAMES_BELOW_MEAN} game, rounded down):")
-    for _, r in cutoffs.iterrows():
-        print(f"  {r['season']} {r['player_group']}: mean {r['mean']:.2f}, cutoff {r['cutoff']} games")
+        # size of each award table, how many vote-getters it caught, and how many winners
+        for award in AWARDS:
+            table = f"{award.lower()}_candidates"
+            rows, with_votes, winners = conn.execute(
+                f"SELECT COUNT(*), COUNT(vote_rank), SUM(won) FROM {table}"
+            ).fetchone()
+            status["candidates"][table] = {"rows": rows, "with_votes": with_votes, "winners": winners}
 
-    # print the size of each award table and how many vote-getters it caught
+        # vote-getters missing from the candidate tables (e.g. linemen or under the games minimum)
+        for award in AWARDS:
+            missing = conn.execute(f"""
+                SELECT v.season, v.player_name, v.position_pfr, v.vote_pts
+                FROM award_votes v
+                LEFT JOIN {award.lower()}_candidates c
+                       ON c.player_id = v.player_id AND c.season = v.season
+                WHERE v.award = '{award}' AND c.player_id IS NULL
+                ORDER BY v.season, v.vote_pts DESC
+            """).fetchall()
+            for season, name, pos, pts in missing:
+                # a few 2025 rows have no vote points listed on PFR
+                points = f"{pts:g} pts" if pts is not None else "no points listed"
+                status["missing_vote_getters"].append(f"{award} {season}: {name} ({pos}), {points}")
+
+    return status
+
+
+# run this step on its own for testing
+if __name__ == "__main__":
+    result = run()
+    print(f"Games cutoffs (mean - {result['games_below_mean']} game, rounded down):")
+    for line in result["cutoffs"]:
+        print(f"  {line}")
+
     print()
-    for award in AWARDS:
-        table = f"{award.lower()}_candidates"
-        rows, with_votes, winners = conn.execute(
-            f"SELECT COUNT(*), COUNT(vote_rank), SUM(won) FROM {table}"
-        ).fetchone()
-        print(f"{table}: {rows} candidates, {with_votes} with votes, {winners} winner(s)")
+    for table, counts in result["candidates"].items():
+        print(f"{table}: {counts['rows']} candidates, {counts['with_votes']} with votes, "
+              f"{counts['winners']} winner(s)")
 
-       # list vote-getters missing from the candidate tables (e.g. linemen or under the games minimum)
-    print("\nVote-getters not in a candidate table:")
-    for award in AWARDS:
-        missing = conn.execute(f"""
-            SELECT v.season, v.player_name, v.position_pfr, v.vote_pts
-            FROM award_votes v
-            LEFT JOIN {award.lower()}_candidates c
-                   ON c.player_id = v.player_id AND c.season = v.season
-            WHERE v.award = '{award}' AND c.player_id IS NULL
-            ORDER BY v.season, v.vote_pts DESC
-        """).fetchall()
-        for season, name, pos, pts in missing:
-            # a few 2025 rows have no vote points listed on PFR
-            points = f"{pts:g} pts" if pts is not None else "no points listed"
-            print(f"  {award} {season}: {name} ({pos}), {points}")
+    if result["missing_vote_getters"]:
+        print("\nVote-getters not in a candidate table:")
+        for line in result["missing_vote_getters"]:
+            print(f"  {line}")
