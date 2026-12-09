@@ -127,10 +127,12 @@ AWARD_QUERIES = [
     ("droy_candidates", award_sql("DROY", "defense_pool", rookies_only=True)),
 ]
 
+
 # build the pools, games cutoffs and award tables, then return a status dict for main.py
 def run():
     status = {"step": "candidates", "games_below_mean": GAMES_BELOW_MEAN,
-              "cutoffs": [], "candidates": {}, "warnings": []}
+              "cutoffs": [], "candidates": {},
+              "warnings": {"vote-getters not in a candidate table": []}}
 
     with sqlite3.connect(DB_PATH) as conn:
         # build the pools, then the games cutoffs (they need the pools), then the award tables
@@ -154,6 +156,7 @@ def run():
             status["candidates"][table] = {"rows": rows, "with_votes": with_votes, "winners": winners}
 
         # vote-getters missing from the candidate tables (e.g. linemen or under the games minimum)
+        not_in_table = status["warnings"]["vote-getters not in a candidate table"]
         for award in AWARDS:
             missing = conn.execute(f"""
                 SELECT v.season, v.player_name, v.position_pfr, v.vote_pts
@@ -166,7 +169,7 @@ def run():
             for season, name, pos, pts in missing:
                 # a few 2025 rows have no vote points listed on PFR
                 points = f"{pts:g} pts" if pts is not None else "no points listed"
-                status["warnings"].append(f"{award} {season}: {name} ({pos}), {points}")
+                not_in_table.append(f"{award} {season}: {name} ({pos}), {points}")
 
     return status
 
@@ -183,7 +186,8 @@ if __name__ == "__main__":
         print(f"{table}: {counts['rows']} candidates, {counts['with_votes']} with votes, "
               f"{counts['winners']} winner(s)")
 
-    if result["warnings"]:
-        print("\nVote-getters not in a candidate table:")
-        for line in result["warnings"]:
-            print(f"  {line}")
+    for category, lines in result["warnings"].items():
+        if lines:
+            print(f"\n{category.capitalize()}:")
+            for line in lines:
+                print(f"  {line}")

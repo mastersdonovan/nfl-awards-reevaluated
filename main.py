@@ -24,4 +24,5 @@ for name, func in STEPS:
         sys.exit(1) 
     print(f"{name} completed: {result}")
         
-
+def show(result): 
+    
