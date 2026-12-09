@@ -30,8 +30,6 @@ PBP_COLUMNS = [
 
 # download each nflverse dataset, load it into the database and return a status dict for main.py
 def run():
-    status = {"step": "load_pbp"}
-
     # create the data folder only when the step runs, not when main.py imports this file
     DB_PATH.parent.mkdir(exist_ok=True)
 
@@ -65,12 +63,14 @@ def run():
         snap_counts.to_sql("snap_counts", conn, if_exists="replace", index=False)
         player_ids.to_sql("player_ids", conn, if_exists="replace", index=False)
 
-    status["plays"] = len(pbp)
-    status["player_stats"] = len(player_stats)
-    status["roster_rows"] = len(rosters)
-    status["snap_count_rows"] = len(snap_counts)
-    status["player_ids"] = len(player_ids)
-    return status
+    return {
+        "step": "load_pbp",
+        "plays": len(pbp),
+        "player_stats": len(player_stats),
+        "roster_rows": len(rosters),
+        "snap_count_rows": len(snap_counts),
+        "player_ids": len(player_ids),
+    }
 
 
 # run this step on its own for testing
