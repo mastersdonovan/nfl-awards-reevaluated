@@ -130,7 +130,7 @@ AWARD_QUERIES = [
 # build the pools, games cutoffs and award tables, then return a status dict for main.py
 def run():
     status = {"step": "candidates", "games_below_mean": GAMES_BELOW_MEAN,
-              "cutoffs": [], "candidates": {}, "missing_vote_getters": []}
+              "cutoffs": [], "candidates": {}, "warnings": []}
 
     with sqlite3.connect(DB_PATH) as conn:
         # build the pools, then the games cutoffs (they need the pools), then the award tables
@@ -166,7 +166,7 @@ def run():
             for season, name, pos, pts in missing:
                 # a few 2025 rows have no vote points listed on PFR
                 points = f"{pts:g} pts" if pts is not None else "no points listed"
-                status["missing_vote_getters"].append(f"{award} {season}: {name} ({pos}), {points}")
+                status["warnings"].append(f"{award} {season}: {name} ({pos}), {points}")
 
     return status
 
@@ -183,7 +183,7 @@ if __name__ == "__main__":
         print(f"{table}: {counts['rows']} candidates, {counts['with_votes']} with votes, "
               f"{counts['winners']} winner(s)")
 
-    if result["missing_vote_getters"]:
+    if result["warnings"]:
         print("\nVote-getters not in a candidate table:")
-        for line in result["missing_vote_getters"]:
+        for line in result["warnings"]:
             print(f"  {line}")

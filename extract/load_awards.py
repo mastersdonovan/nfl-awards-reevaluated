@@ -150,7 +150,7 @@ def add_player_ids(votes, conn):
 
 # load every season's votes into award_votes and return a status dict for main.py
 def run():
-    status = {"step": "load_awards", "unmatched": []}
+    status = {"step": "load_awards", "warnings": []}
     with sqlite3.connect(DB_PATH) as conn:
         frames = []
         for season in SEASONS:
@@ -162,10 +162,10 @@ def run():
         status["votes"] = len(votes)
 
         # list any vote-getters that couldn't be matched to a player id, so they can be added to NAME_FIXES
-        unmatched = votes[votes["player_id"].isna()]
-        for _, r in unmatched.iterrows():
+        warnings = votes[votes["player_id"].isna()]
+        for _, r in warnings.iterrows():
             reason = "name shared by two players" if r["shared_name"] else "name not found"
-            status["unmatched"].append(f"{r['season']} {r['award']}: {r['player_name']} ({reason})")
+            status["warnings"].append(f"{r['season']} {r['award']}: {r['player_name']} ({reason})")
 
         # load the votes into the SQLite database
         votes.drop(columns="shared_name").to_sql("award_votes", conn, if_exists="replace", index=False)
@@ -176,7 +176,7 @@ def run():
 if __name__ == "__main__":
     result = run()
     print(f"Loaded {result['votes']} award votes")
-    if result["unmatched"]:
+    if result["warnings"]:
         print("Unmatched vote-getters:")
-        for line in result["unmatched"]:
+        for line in result["warnings"]:
             print(f"  {line}")
