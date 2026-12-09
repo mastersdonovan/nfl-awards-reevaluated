@@ -1,23 +1,27 @@
-import subprocess
 import sys
-from pathlib import Path
+from extract.load_pbp import run as load_pbp
+from extract.load_awards import run as load_awards
+from process.split_seasons import run as split_seasons
+from process.position_tables import run as position_tables
+from process.candidates import run as candidates
 
-ROOT = Path(__file__).parent
 
-# scripts in the order they should be run
+# functions in the order they should be run
 STEPS = [
-    ROOT / "extract" / "load_pbp.py",
-    ROOT / "extract" / "load_awards.py",
-    ROOT / "process" / "split_seasons.py",
-    ROOT / "process" / "position_tables.py", 
-    ROOT / "process" / "candidates.py"
+    ("load_pbp", load_pbp),
+    ("load_awards", load_awards),
+    ("split_seasons", split_seasons),
+    ("position_tables", position_tables),
+    ("candidates", candidates),
 ]
 # run each step in order, stopping if any step fails
-for step in STEPS:
-    print(f"Running {step}")
-    result = subprocess.run([sys.executable, str(step)], text=True)
-    if result.returncode != 0:
-        print(f"Step failed: {step.name}. See the error above.")
-        sys.exit(result.returncode)
+for name, func in STEPS:
+    print(f"Running {name}...")
+    try: 
+        result = func()
+    except Exception as e:
+        print(f"{name} failed with error: {e}")
+        sys.exit(1) 
+    print(f"{name} completed: {result}")
         
 
