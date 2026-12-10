@@ -18,6 +18,17 @@ ERAS = {
 TEST_PER_ERA = 1 
 VALIDATION_PER_ERA = 1
 
+# one table of seasons per split
+SPLIT_TABLE_SQL = """
+DROP TABLE IF EXISTS {name}_seasons;
+CREATE TABLE {name}_seasons (
+    season  INTEGER NOT NULL,
+    split   TEXT,
+    PRIMARY KEY (season)
+);
+"""
+
+
 # split the seasons into train, validation and test, balanced across eras 
 def run():
     rng = random.Random(SEED)
@@ -34,7 +45,8 @@ def run():
     with sqlite3.connect(DB_PATH) as conn:
         for name, seasons in splits.items():
             table = pd.DataFrame({"season": seasons, "split": name})
-            table.to_sql(f"{name}_seasons", conn, if_exists="replace", index=False)
+            conn.executescript(SPLIT_TABLE_SQL.format(name=name))
+            table.to_sql(f"{name}_seasons", conn, if_exists="append", index=False)
             
     return {"step": "split_seasons", **{name: sorted(seasons) for name, seasons in splits.items()}} 
 

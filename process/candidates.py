@@ -73,14 +73,117 @@ FROM defense_pool;
 """
 
 
+# columns of the offense pool, as they appear in offense_pool
+OFFENSE_POOL_COLUMNS = """
+    player_id             TEXT NOT NULL REFERENCES players(player_id),
+    player_name           TEXT,
+    position              TEXT,
+    season                INTEGER NOT NULL,
+    games                 INTEGER,
+    years_exp             INTEGER,
+    attempts              INTEGER,
+    completions           INTEGER,
+    pass_yards            INTEGER,
+    pass_tds              INTEGER,
+    interceptions_thrown  INTEGER,
+    sacks_taken           INTEGER,
+    carries               INTEGER,
+    rush_yards            INTEGER,
+    rush_tds              INTEGER,
+    targets               INTEGER,
+    receptions            INTEGER,
+    rec_yards             INTEGER,
+    rec_tds               INTEGER,
+    total_epa             REAL,
+    epa_per_play          REAL,
+    third_down_epa        REAL,
+    q4_epa                REAL,
+    close_game_epa        REAL,
+    two_minute_epa        REAL"""
+
+# columns of the defense pool, as they appear in defense_pool
+DEFENSE_POOL_COLUMNS = """
+    player_id          TEXT NOT NULL REFERENCES players(player_id),
+    player_name        TEXT,
+    position           TEXT,
+    position_group     TEXT,
+    season             INTEGER NOT NULL,
+    games              INTEGER,
+    years_exp          INTEGER,
+    solo_tackles       INTEGER,
+    total_tackles      INTEGER,
+    tfl                INTEGER,
+    sacks              REAL,
+    qb_hits            INTEGER,
+    interceptions      INTEGER,
+    pass_breakups      INTEGER,
+    forced_fumbles     INTEGER,
+    total_epa          REAL,
+    epa_per_play       REAL,
+    third_down_epa     REAL,
+    q4_epa             REAL,
+    close_game_epa     REAL,
+    two_minute_epa     REAL"""
+
+# columns of the mvp pool, as they appear in mvp_pool
+MVP_POOL_COLUMNS = """
+    player_id             TEXT NOT NULL REFERENCES players(player_id),
+    player_name           TEXT,
+    position              TEXT,
+    side                  TEXT,
+    season                INTEGER NOT NULL,
+    games                 INTEGER,
+    years_exp             INTEGER,
+    attempts              INTEGER,
+    completions           INTEGER,
+    pass_yards            INTEGER,
+    pass_tds              INTEGER,
+    interceptions_thrown  INTEGER,
+    sacks_taken           INTEGER,
+    carries               INTEGER,
+    rush_yards            INTEGER,
+    rush_tds              INTEGER,
+    targets               INTEGER,
+    receptions            INTEGER,
+    rec_yards             INTEGER,
+    rec_tds               INTEGER,
+    solo_tackles          INTEGER,
+    total_tackles         INTEGER,
+    tfl                   INTEGER,
+    sacks                 REAL,
+    qb_hits               INTEGER,
+    interceptions         INTEGER,
+    pass_breakups         INTEGER,
+    forced_fumbles        INTEGER,
+    total_epa             REAL,
+    epa_per_play          REAL,
+    third_down_epa        REAL,
+    q4_epa                REAL,
+    close_game_epa        REAL,
+    two_minute_epa        REAL"""
+
+# voting columns added to every candidate table
+VOTE_COLUMNS = """
+    rookie             INTEGER,
+    vote_pts           REAL,
+    first_place_votes  INTEGER,
+    vote_share         REAL,
+    vote_rank          INTEGER,
+    won                INTEGER"""
+
 # build one award table: eligible candidates from the pool plus that award's voting results
 # (players with no votes get 0, so the model also learns from who voters passed over)
-def award_sql(award, pool, rookies_only=False):
+def award_sql(award, pool, pool_columns, rookies_only=False):
     group = "rookie" if rookies_only else "veteran"
     rookie_filter = "AND c.years_exp = 0" if rookies_only else ""
     return f"""
 DROP TABLE IF EXISTS {award.lower()}_candidates;
-CREATE TABLE {award.lower()}_candidates AS
+CREATE TABLE {award.lower()}_candidates (
+{pool_columns},
+{VOTE_COLUMNS},
+    PRIMARY KEY (player_id, season)
+);
+INSERT INTO {award.lower()}_candidates
 SELECT c.*,
        CASE WHEN c.years_exp = 0 THEN 1 ELSE 0 END AS rookie,
        COALESCE(v.vote_pts, 0)           AS vote_pts,
@@ -98,6 +201,19 @@ WHERE c.games >= gc.cutoff
 """
 
 
+# one games cutoff per season for rookies and for veterans
+games_cutoffs_sql = """
+DROP TABLE IF EXISTS games_cutoffs;
+CREATE TABLE games_cutoffs (
+    season        INTEGER NOT NULL,
+    player_group  TEXT NOT NULL,
+    mean          REAL,
+    cutoff        INTEGER,
+    PRIMARY KEY (season, player_group)
+);
+"""
+
+
 # work out each season's games cutoff for veterans and rookies from everyone in the offense and defense pools
 def build_games_cutoffs(conn):
     games = pd.read_sql("""
@@ -109,7 +225,8 @@ def build_games_cutoffs(conn):
     """, conn)
     cutoffs = games.groupby(["season", "player_group"])["games"].mean().reset_index(name="mean")
     cutoffs["cutoff"] = (cutoffs["mean"] - GAMES_BELOW_MEAN).apply(math.floor)
-    cutoffs.to_sql("games_cutoffs", conn, if_exists="replace", index=False)
+    conn.executescript(games_cutoffs_sql)
+    cutoffs.to_sql("games_cutoffs", conn, if_exists="append", index=False)
     return cutoffs
 
 
@@ -120,11 +237,11 @@ POOL_QUERIES = [
     ("mvp_pool", mvp_pool_sql),
 ]
 AWARD_QUERIES = [
-    ("mvp_candidates", award_sql("MVP", "mvp_pool")),
-    ("opoy_candidates", award_sql("OPOY", "offense_pool")),
-    ("dpoy_candidates", award_sql("DPOY", "defense_pool")),
-    ("oroy_candidates", award_sql("OROY", "offense_pool", rookies_only=True)),
-    ("droy_candidates", award_sql("DROY", "defense_pool", rookies_only=True)),
+    ("mvp_candidates", award_sql("MVP", "mvp_pool", MVP_POOL_COLUMNS)),
+    ("opoy_candidates", award_sql("OPOY", "offense_pool", OFFENSE_POOL_COLUMNS)),
+    ("dpoy_candidates", award_sql("DPOY", "defense_pool", DEFENSE_POOL_COLUMNS)),
+    ("oroy_candidates", award_sql("OROY", "offense_pool", OFFENSE_POOL_COLUMNS, rookies_only=True)),
+    ("droy_candidates", award_sql("DROY", "defense_pool", DEFENSE_POOL_COLUMNS, rookies_only=True)),
 ]
 
 

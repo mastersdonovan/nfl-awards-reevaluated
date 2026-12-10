@@ -18,24 +18,39 @@ WHERE season_type = 'REG'
   AND COALESCE(two_point_attempt, 0) = 0;
 """
 
-# create one row per player with their name and position
+# create one row per player with their name and position (299 raw stat rows have no id and are skipped)
 players_sql = """
 DROP TABLE IF EXISTS players;
-CREATE TABLE players AS
+CREATE TABLE players (
+    player_id    TEXT NOT NULL,
+    player_name  TEXT,
+    position     TEXT,
+    PRIMARY KEY (player_id)
+);
+INSERT INTO players
 SELECT player_id,
        MAX(player_display_name) AS player_name,
        MAX(position)            AS position
 FROM player_stats_raw
+WHERE player_id IS NOT NULL
 GROUP BY player_id;
 """
 
-# count true regular-season games played for each player from snap counts
+# count true regular-season games played from snap counts, for players in the players table
+# (linemen and special teamers have snaps but no stats, so they are not in players)
 games_played_sql = """
 DROP TABLE IF EXISTS games_played;
-CREATE TABLE games_played AS
+CREATE TABLE games_played (
+    player_id  TEXT NOT NULL REFERENCES players(player_id),
+    season     INTEGER NOT NULL,
+    games      INTEGER,
+    PRIMARY KEY (player_id, season)
+);
+INSERT INTO games_played
 SELECT ids.player_id, sc.season, COUNT(DISTINCT sc.week) AS games
 FROM snap_counts sc
 JOIN player_ids ids ON ids.pfr_id = sc.pfr_player_id
+JOIN players pl     ON pl.player_id = ids.player_id
 WHERE sc.game_type = 'REG'
   AND sc.offense_snaps + sc.defense_snaps + sc.st_snaps > 0
 GROUP BY ids.player_id, sc.season;
@@ -88,7 +103,20 @@ FROM reg_plays WHERE receiver_player_id IS NOT NULL;
 # calculate situational EPA for each offensive player (3rd down, 4th quarter, close games, last 2 minutes)
 player_situational_sql = """
 DROP TABLE IF EXISTS player_situational;
-CREATE TABLE player_situational AS
+CREATE TABLE player_situational (
+    player_id       TEXT NOT NULL REFERENCES players(player_id),
+    season          INTEGER NOT NULL,
+    games           INTEGER,
+    total_plays     INTEGER,
+    total_epa       REAL,
+    epa_per_play    REAL,
+    third_down_epa  REAL,
+    q4_epa          REAL,
+    close_game_epa  REAL,
+    two_minute_epa  REAL,
+    PRIMARY KEY (player_id, season)
+);
+INSERT INTO player_situational
 SELECT player_id, season,
        COUNT(DISTINCT game_id)                                         AS games,
        COUNT(*)                                                        AS total_plays,
@@ -105,7 +133,20 @@ GROUP BY player_id, season;
 # calculate situational EPA for each defender, flipping the sign since a bad play for the offense is good for the defense
 def_situational_sql = """
 DROP TABLE IF EXISTS def_situational;
-CREATE TABLE def_situational AS
+CREATE TABLE def_situational (
+    player_id       TEXT NOT NULL REFERENCES players(player_id),
+    season          INTEGER NOT NULL,
+    games           INTEGER,
+    total_plays     INTEGER,
+    total_epa       REAL,
+    epa_per_play    REAL,
+    third_down_epa  REAL,
+    q4_epa          REAL,
+    close_game_epa  REAL,
+    two_minute_epa  REAL,
+    PRIMARY KEY (player_id, season)
+);
+INSERT INTO def_situational
 WITH def_plays AS (
     SELECT r.season, r.game_id, -r.epa AS epa, r.down, r.qtr,
            r.score_differential, r.half_seconds_remaining, d.player_id
@@ -129,7 +170,30 @@ GROUP BY player_id, season;
 # build the QB table from passing, rushing and situational stats, plus years of experience (0 = rookie)
 qb_sql = f"""
 DROP TABLE IF EXISTS qb_season;
-CREATE TABLE qb_season AS
+CREATE TABLE qb_season (
+    player_id       TEXT NOT NULL REFERENCES players(player_id),
+    player_name     TEXT,
+    season          INTEGER NOT NULL,
+    games           INTEGER,
+    years_exp       INTEGER,
+    attempts        INTEGER,
+    completions     INTEGER,
+    pass_yards      INTEGER,
+    pass_tds        INTEGER,
+    interceptions   INTEGER,
+    sacks           INTEGER,
+    carries         INTEGER,
+    rush_yards      INTEGER,
+    rush_tds        INTEGER,
+    total_epa       REAL,
+    epa_per_play    REAL,
+    third_down_epa  REAL,
+    q4_epa          REAL,
+    close_game_epa  REAL,
+    two_minute_epa  REAL,
+    PRIMARY KEY (player_id, season)
+);
+INSERT INTO qb_season
 WITH passing AS (
     SELECT passer_player_id AS player_id, season,
            SUM(CASE WHEN sack = 0 THEN pass_attempt ELSE 0 END) AS attempts,
@@ -172,7 +236,28 @@ WHERE pl.position = 'QB'
 # build the RB table from rushing, receiving and situational stats
 rb_sql = f"""
 DROP TABLE IF EXISTS rb_season;
-CREATE TABLE rb_season AS
+CREATE TABLE rb_season (
+    player_id       TEXT NOT NULL REFERENCES players(player_id),
+    player_name     TEXT,
+    season          INTEGER NOT NULL,
+    games           INTEGER,
+    years_exp       INTEGER,
+    carries         INTEGER,
+    rush_yards      INTEGER,
+    rush_tds        INTEGER,
+    targets         INTEGER,
+    receptions      INTEGER,
+    rec_yards       INTEGER,
+    rec_tds         INTEGER,
+    total_epa       REAL,
+    epa_per_play    REAL,
+    third_down_epa  REAL,
+    q4_epa          REAL,
+    close_game_epa  REAL,
+    two_minute_epa  REAL,
+    PRIMARY KEY (player_id, season)
+);
+INSERT INTO rb_season
 WITH rushing AS (
     SELECT rusher_player_id AS player_id, season,
            COUNT(*)                           AS carries,
@@ -213,7 +298,26 @@ WHERE pl.position = 'RB'
 # build the WR/TE table from receiving and situational stats
 receiver_sql = f"""
 DROP TABLE IF EXISTS receiver_season;
-CREATE TABLE receiver_season AS
+CREATE TABLE receiver_season (
+    player_id       TEXT NOT NULL REFERENCES players(player_id),
+    player_name     TEXT,
+    position        TEXT,
+    season          INTEGER NOT NULL,
+    games           INTEGER,
+    years_exp       INTEGER,
+    targets         INTEGER,
+    receptions      INTEGER,
+    rec_yards       INTEGER,
+    rec_tds         INTEGER,
+    total_epa       REAL,
+    epa_per_play    REAL,
+    third_down_epa  REAL,
+    q4_epa          REAL,
+    close_game_epa  REAL,
+    two_minute_epa  REAL,
+    PRIMARY KEY (player_id, season)
+);
+INSERT INTO receiver_season
 WITH receiving AS (
     SELECT receiver_player_id AS player_id, season,
            COUNT(*)                           AS targets,
@@ -245,7 +349,31 @@ DB_POSITIONS = ('CB', 'DB', 'FS', 'S', 'SAF')
 # total each defender's stats for the season and label their position group
 defense_sql = f"""
 DROP TABLE IF EXISTS def_season;
-CREATE TABLE def_season AS
+CREATE TABLE def_season (
+    player_id       TEXT NOT NULL REFERENCES players(player_id),
+    player_name     TEXT,
+    position        TEXT,
+    position_group  TEXT,
+    season          INTEGER NOT NULL,
+    games           INTEGER,
+    years_exp       INTEGER,
+    solo_tackles    INTEGER,
+    total_tackles   INTEGER,
+    tfl             INTEGER,
+    sacks           REAL,
+    qb_hits         INTEGER,
+    interceptions   INTEGER,
+    pass_breakups   INTEGER,
+    forced_fumbles  INTEGER,
+    total_epa       REAL,
+    epa_per_play    REAL,
+    third_down_epa  REAL,
+    q4_epa          REAL,
+    close_game_epa  REAL,
+    two_minute_epa  REAL,
+    PRIMARY KEY (player_id, season)
+);
+INSERT INTO def_season
 WITH totals AS (
     SELECT player_id, season,
            SUM(CASE WHEN stat = 'solo_tackle'   THEN credit ELSE 0 END)  AS solo_tackles,
@@ -282,7 +410,26 @@ WHERE pl.position IN {DL_POSITIONS + LB_POSITIONS + DB_POSITIONS}
 # build the DL table (QB hits stand in for pressures)
 dl_sql = """
 DROP TABLE IF EXISTS dl_season;
-CREATE TABLE dl_season AS
+CREATE TABLE dl_season (
+    player_id       TEXT NOT NULL REFERENCES players(player_id),
+    player_name     TEXT,
+    position        TEXT,
+    season          INTEGER NOT NULL,
+    games           INTEGER,
+    years_exp       INTEGER,
+    total_tackles   INTEGER,
+    tfl             INTEGER,
+    sacks           REAL,
+    qb_hits         INTEGER,
+    total_epa       REAL,
+    epa_per_play    REAL,
+    third_down_epa  REAL,
+    q4_epa          REAL,
+    close_game_epa  REAL,
+    two_minute_epa  REAL,
+    PRIMARY KEY (player_id, season)
+);
+INSERT INTO dl_season
 SELECT player_id, player_name, position, season, games, years_exp,
        total_tackles, tfl, sacks, qb_hits,
        total_epa, epa_per_play, third_down_epa, q4_epa, close_game_epa, two_minute_epa
@@ -293,7 +440,27 @@ WHERE position_group = 'DL';
 # build the LB table
 lb_sql = """
 DROP TABLE IF EXISTS lb_season;
-CREATE TABLE lb_season AS
+CREATE TABLE lb_season (
+    player_id       TEXT NOT NULL REFERENCES players(player_id),
+    player_name     TEXT,
+    position        TEXT,
+    season          INTEGER NOT NULL,
+    games           INTEGER,
+    years_exp       INTEGER,
+    total_tackles   INTEGER,
+    tfl             INTEGER,
+    pass_breakups   INTEGER,
+    interceptions   INTEGER,
+    sacks           REAL,
+    total_epa       REAL,
+    epa_per_play    REAL,
+    third_down_epa  REAL,
+    q4_epa          REAL,
+    close_game_epa  REAL,
+    two_minute_epa  REAL,
+    PRIMARY KEY (player_id, season)
+);
+INSERT INTO lb_season
 SELECT player_id, player_name, position, season, games, years_exp,
        total_tackles, tfl, pass_breakups, interceptions, sacks,
        total_epa, epa_per_play, third_down_epa, q4_epa, close_game_epa, two_minute_epa
@@ -304,7 +471,26 @@ WHERE position_group = 'LB';
 # build the DB table
 db_sql = """
 DROP TABLE IF EXISTS db_season;
-CREATE TABLE db_season AS
+CREATE TABLE db_season (
+    player_id       TEXT NOT NULL REFERENCES players(player_id),
+    player_name     TEXT,
+    position        TEXT,
+    season          INTEGER NOT NULL,
+    games           INTEGER,
+    years_exp       INTEGER,
+    total_tackles   INTEGER,
+    tfl             INTEGER,
+    interceptions   INTEGER,
+    pass_breakups   INTEGER,
+    total_epa       REAL,
+    epa_per_play    REAL,
+    third_down_epa  REAL,
+    q4_epa          REAL,
+    close_game_epa  REAL,
+    two_minute_epa  REAL,
+    PRIMARY KEY (player_id, season)
+);
+INSERT INTO db_season
 SELECT player_id, player_name, position, season, games, years_exp,
        total_tackles, tfl, interceptions, pass_breakups,
        total_epa, epa_per_play, third_down_epa, q4_epa, close_game_epa, two_minute_epa

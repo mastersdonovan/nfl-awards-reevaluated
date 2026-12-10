@@ -4,6 +4,7 @@ from extract.load_awards import run as load_awards
 from process.split_seasons import run as split_seasons
 from process.position_tables import run as position_tables
 from process.candidates import run as candidates
+from process.check_keys import run as check_keys
 
 
 # functions in the order they should be run
@@ -13,6 +14,7 @@ STEPS = [
     ("split_seasons", split_seasons),
     ("position_tables", position_tables),
     ("candidates", candidates),
+    ("check_keys", check_keys),
 ]
 # parse through the results, printing the step name, any warnings, and the key-value pairs in the result dict
 def show(result):
@@ -41,5 +43,3 @@ for name, func in STEPS:
         print(f"{name} failed with error: {e}")
         sys.exit(1) 
     show(result)
-        
-                

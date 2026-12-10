@@ -36,6 +36,28 @@ NAME_FIXES = {
 }
 
 
+# one row per vote-getter per award per season; player_id is empty for the few who couldn't be matched,
+# so it is a foreign key (which may be empty) but not part of the primary key
+AWARD_VOTES_SQL = """
+DROP TABLE IF EXISTS award_votes;
+CREATE TABLE award_votes (
+    season             INTEGER NOT NULL,
+    award              TEXT NOT NULL,
+    vote_rank          INTEGER,
+    position_pfr       TEXT,
+    player_name        TEXT NOT NULL,
+    team               TEXT,
+    vote_pts           REAL,
+    vote_share         REAL,
+    first_place_votes  INTEGER,
+    ranked_ballot      INTEGER,
+    pfr_id             TEXT,
+    player_id          TEXT REFERENCES players(player_id),
+    PRIMARY KEY (season, award, player_name)
+);
+"""
+
+
 # group a position label so PFR and nflverse labels can be compared ("LOLB" and "OLB" -> "LB")
 def position_group(pos):
     pos = str(pos or "").upper()
@@ -168,7 +190,8 @@ def run():
             status["warnings"]["unmatched vote-getters"].append(f"{r['season']} {r['award']}: {r['player_name']} ({reason})")
 
         # load the votes into the SQLite database
-        votes.drop(columns="shared_name").to_sql("award_votes", conn, if_exists="replace", index=False)
+        conn.executescript(AWARD_VOTES_SQL)
+        votes.drop(columns="shared_name").to_sql("award_votes", conn, if_exists="append", index=False)
 
     return status
 

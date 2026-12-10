@@ -28,6 +28,25 @@ PBP_COLUMNS = [
 ]
 
 
+# tables with keys, declared here and filled by pandas below
+# (plays, player_stats_raw and snap_counts are unkeyed staging copies of the downloaded files)
+KEYED_TABLES_SQL = """
+DROP TABLE IF EXISTS rosters;
+CREATE TABLE rosters (
+    player_id  TEXT NOT NULL,
+    season     INTEGER NOT NULL,
+    years_exp  INTEGER,
+    PRIMARY KEY (player_id, season)
+);
+DROP TABLE IF EXISTS player_ids;
+CREATE TABLE player_ids (
+    pfr_id     TEXT NOT NULL,
+    player_id  TEXT,
+    PRIMARY KEY (pfr_id)
+);
+"""
+
+
 # download each nflverse dataset, load it into the database and return a status dict for main.py
 def run():
     # create the data folder only when the step runs, not when main.py imports this file
@@ -59,9 +78,10 @@ def run():
     with sqlite3.connect(DB_PATH) as conn:
         pbp.to_sql("plays", conn, if_exists="replace", index=False)
         player_stats.to_sql("player_stats_raw", conn, if_exists="replace", index=False)
-        rosters.to_sql("rosters", conn, if_exists="replace", index=False)
         snap_counts.to_sql("snap_counts", conn, if_exists="replace", index=False)
-        player_ids.to_sql("player_ids", conn, if_exists="replace", index=False)
+        conn.executescript(KEYED_TABLES_SQL)
+        rosters.to_sql("rosters", conn, if_exists="append", index=False)
+        player_ids.to_sql("player_ids", conn, if_exists="append", index=False)
 
     return {
         "step": "load_pbp",
