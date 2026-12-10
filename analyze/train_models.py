@@ -5,7 +5,7 @@ import pandas as pd
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LinearRegression
-from sklearn.metrics import ndcg_score
+from sklearn.metrics import ndcg_score, mean_squared_error, r2_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
@@ -93,13 +93,15 @@ def top5_score(season_df, score_col):
             for i, row in real.iterrows()]
     return float(np.mean(points)) if points else np.nan
 
-# score each season in one split: top 5 score, ndcg@5, and whether the top predicted player is correct
+# score each season in one split: top 5 score, Spearman, ndcg@5, and whether the top predicted player is correct
 def evaluate(df, score_col):
     rows = []
     rows.extend(
         {
             "season": season,
             "top5_score": top5_score(season_df, score_col),
+            "spearman": season_df.loc[season_df[TARGET] > 0, TARGET].corr(
+                season_df.loc[season_df[TARGET] > 0, score_col], method="spearman"),
             "ndcg_at_5": ndcg_score(
                 [season_df[TARGET].to_numpy()],
                 [season_df[score_col].to_numpy()],
@@ -133,7 +135,7 @@ def run():
         return predict(conn, models, status, results) 
 
 
-
+# train each model for each aweard, predict every season, save predictions and return a status dict for main.py
 def predict(conn, models, status, results):
     for award in AWARDS:
         df = load_candidates(conn, award)
@@ -149,10 +151,18 @@ def predict(conn, models, status, results):
 
         for name in ["baseline_epa", *models]:
             for split in ["validation", "test"]:
-                scores = evaluate(df[df["split"] == split], name)
-                status[split][f"{award} {name}"] = (
-                    f"top5 {scores['top5_score'].mean():.2f}, ndcg@5 {scores['ndcg_at_5'].mean():.2f}, "
-                    f"top1 {scores['top1_correct'].sum()}/{len(scores)}")
+                part = df[df["split"] == split]
+                scores = evaluate(part, name)
+                line = (f"top5 {scores['top5_score'].mean():.2f}, ndcg@5 {scores['ndcg_at_5'].mean():.2f}, "
+                        f"spearman {scores['spearman'].mean():.2f}, "
+                        f"top1 {scores['top1_correct'].sum()}/{len(scores)}")
+                # RMSE and R^2 compare predicted and real vote share over the whole split; the baseline
+                # predicts EPA per game, not a share, so it only gets the ranking metrics
+                if name != "baseline_epa":
+                    rmse = mean_squared_error(part[TARGET], part[name]) ** 0.5
+                    r2 = r2_score(part[TARGET], part[name])
+                    line += f", rmse {rmse:.3f}, r2 {r2:.2f}"
+                status[split][f"{award} {name}"] = line
             results.append(df.assign(award=award, model=name)[
                 ["player_id", "season", "award", "model", "split", name, TARGET, "vote_rank"]
             ].rename(columns={name: "predicted_share", TARGET: "actual_share", "vote_rank": "actual_rank"}))
@@ -170,5 +180,3 @@ if __name__ == "__main__":
         for key, line in result[split].items():
             print(f"  {key}: {line}")
     print(f"Saved {result['predictions_saved']} predictions to model_results")
-    
-    
