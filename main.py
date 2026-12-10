@@ -18,8 +18,10 @@ STEPS = [
     ("candidates", candidates),
     ("train_models", train_models),
     ("check_keys", check_keys),
-    ("eda", eda)
+    ("eda", eda),
 ]
+
+
 # parse through the results, printing the step name, any warnings, and the key-value pairs in the result dict
 def show(result):
     for key, value in result.items():
@@ -28,22 +30,28 @@ def show(result):
         elif key == "warnings":
             for category, lines in value.items():
                 if lines:
-                   print(f"\t{category} ({len(lines)}):\n")
-                   for line in lines:
-                       print(f"\t\t{line}")              
-        elif isinstance(value, dict): 
+                    print(f"\t{category} ({len(lines)}):")
+                    for line in lines:
+                        print(f"\t\t{line}")
+        elif isinstance(value, dict):
             print(f"\t{key}:")
             for subkey, subvalue in value.items():
                 print(f"\t\t{subkey}: {subvalue}")
-        else: 
+        else:
             print(f"\t{key}: {value}")
 
+
 # run each step in order, stopping if any step fails
-for name, func in STEPS:
-    print(f"Running {name}...")
-    try: 
-        result = func()
-    except Exception as e:
-        print(f"{name} failed with error: {e}")
-        sys.exit(1) 
-    show(result)
+def main():
+    for name, func in STEPS:
+        print(f"Running {name}...")
+        try:
+            result = func()
+        except Exception as e:
+            print(f"{name} failed with error: {e}")
+            sys.exit(1)
+        show(result)
+
+
+if __name__ == "__main__":
+    main()
