@@ -94,11 +94,6 @@ def mvp_share_vs_epa(conn):
         ax.scatter(rows["epa_per_game"], rows["vote_share"], s=28, color=color, marker=marker,
                    edgecolor="#333333", linewidth=0.4, alpha=0.85, label=group)
 
-    # label the 2024 race behind the project's question
-    for _, r in df[(df["season"] == 2024) & (df["vote_rank"] <= 2)].iterrows():
-        ax.annotate(f"{r['player_name']} (2024)", (r["epa_per_game"], r["vote_share"]),
-                    xytext=(6, -12), textcoords="offset points", fontsize=8)
-
     ax.axvline(0, color="black", linewidth=0.8)
     ax.set_title(f"MVP Vote Share vs. EPA per Game, 2012–2025 (vote-getters and top {TOP_FIELD} per season)")
     ax.set_xlabel("EPA per game (defenders: flipped offensive EPA on plays they were credited on)")
