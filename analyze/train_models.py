@@ -31,6 +31,11 @@ COUNT_STATS = ["attempts", "completions", "pass_yards", "pass_tds", "interceptio
 # stats that are already rates, so they don't need to be divided by games played
 RATE_STATS = ["games", "years_exp", "epa_per_play", "third_down_epa", "q4_epa", "close_game_epa", "two_minute_epa"]
 
+# defensive awards are judged on drive-stop rate instead of EPA: a defender only gets EPA on plays he is
+# credited on, so EPA measures defense poorly; drive-stop rate asks whether the drives he played on ended without points
+DEFENSIVE_AWARDS = {"DPOY", "DROY"}
+EPA_STATS = {"total_epa", "epa_per_play", "third_down_epa", "q4_epa", "close_game_epa", "two_minute_epa"}
+
 # raw position labels vary by season, so group them as the position tables do
 POSITION_GROUPS = {"QB": "QB", "RB": "RB", "WR": "WR", "TE": "TE",
                    "DE": "DL", "DT": "DL", "NT": "DL", "DL": "DL",
@@ -97,12 +102,18 @@ JOIN picks p ON p.award = w.award AND p.season = w.season;
 def load_candidates(conn, award):
     table = f"{award.lower()}_candidates"
     columns = {row[1] for row in conn.execute(f"PRAGMA table_info({table})")}
-    per_game = [f"CAST(c.{s} AS REAL) / c.games AS {s}" for s in COUNT_STATS if s in columns]
-    rates = [f"c.{s}" for s in RATE_STATS if s in columns]
+    defensive = award in DEFENSIVE_AWARDS
+    per_game = [f"CAST(c.{s} AS REAL) / c.games AS {s}" for s in COUNT_STATS
+                if s in columns and not (defensive and s in EPA_STATS)]
+    rates = [f"c.{s}" for s in RATE_STATS if s in columns and not (defensive and s in EPA_STATS)]
+    # defensive awards replace the EPA columns with drive-stop rate from def_drive_stops
+    stops = (", d.drive_stop_rate", "LEFT JOIN def_drive_stops d ON d.player_id = c.player_id AND d.season = c.season") \
+        if defensive else ("", "")
     df = pd.read_sql(f"""
         SELECT c.player_id, c.season, c.position, s.split, c.{TARGET}, c.vote_rank,
-               {", ".join(per_game + rates)}
+               {", ".join(per_game + rates)}{stops[0]}
         FROM {table} c
+        {stops[1]}
         JOIN (SELECT season, split FROM train_seasons
               UNION ALL SELECT season, split FROM validation_seasons
               UNION ALL SELECT season, split FROM test_seasons) s ON s.season = c.season
@@ -148,7 +159,7 @@ def evaluate(df, score_col):
     return pd.DataFrame(rows)
 
 # train each model on the train seasons, predict every season, save predictions and return a status dict fro main.py
-# the two models compared against the EPA baseline
+# the two models compared against the baseline
 def build_models():
     return {
         "linear_regression": make_pipeline(
@@ -207,8 +218,8 @@ def score_splits(df, names, award):
             part = df[df["split"] == split]
             line = metrics_line(evaluate(part, name))
             # RMSE and R^2 compare predicted and real vote share over the whole split; the baseline
-            # predicts EPA per game, not a share, so it only gets the ranking metrics
-            if name != "baseline_epa":
+            # predicts EPA per game or drive-stop rate, not a share, so it only gets the ranking metrics
+            if name != "baseline":
                 rmse = mean_squared_error(part[TARGET], part[name]) ** 0.5
                 r2 = r2_score(part[TARGET], part[name])
                 line += f", rmse {rmse:.3f}, r2 {r2:.2f}"
@@ -246,13 +257,14 @@ def train_and_score(conn, models):
         groups = sorted(df["position_group"].unique())
         X, y = features(df, groups), df[TARGET]
 
-        # baseline: rank by EPA per game (total_epa was divided by games above), with no learning
-        df["baseline_epa"] = df["total_epa"]
+        # baseline, with no learning: EPA per game on offense (total_epa was divided by games above),
+        # drive-stop rate on defense
+        df["baseline"] = df["drive_stop_rate"] if award in DEFENSIVE_AWARDS else df["total_epa"]
         fit_on_train(df, X, y, models)
         status["leave_one_season_out"].update(leave_one_season_out(df, X, y, models, award))
         results += [to_results(df, award, f"{name}_loso") for name in models]
 
-        names = ["baseline_epa", *models]
+        names = ["baseline", *models]
         for split, lines in score_splits(df, names, award).items():
             status[split].update(lines)
         results += [to_results(df, award, name) for name in names]

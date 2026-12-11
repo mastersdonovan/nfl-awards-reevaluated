@@ -14,6 +14,8 @@ PBP_COLUMNS = [
     "pass_attempt", "complete_pass", "sack", "interception", "passing_yards",
     "rushing_yards", "receiving_yards", "pass_touchdown", "rush_touchdown",
     "epa", "fumble_lost",
+    # which drive each play belongs to and how that drive ended (used for defensive drive-stop rate)
+    "fixed_drive", "fixed_drive_result",
     # defensive players credited on each play
     "solo_tackle_1_player_id", "solo_tackle_2_player_id",
     "tackle_with_assist_1_player_id", "tackle_with_assist_2_player_id",

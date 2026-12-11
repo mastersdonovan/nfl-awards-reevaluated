@@ -83,6 +83,35 @@ UNION ALL SELECT season, game_id, play_id, forced_fumble_player_1_player_id, 'fo
 UNION ALL SELECT season, game_id, play_id, forced_fumble_player_2_player_id, 'forced_fumble', 1.0 FROM reg WHERE forced_fumble_player_2_player_id IS NOT NULL;
 """
 
+# drive-stop rate: of the drives where a defender was credited with any stat, the share that ended
+# without the offense scoring (anything but a touchdown or field goal: punt, turnover, turnover on downs, etc.)
+def_drive_stops_sql = """
+DROP TABLE IF EXISTS def_drive_stops;
+CREATE TABLE def_drive_stops (
+    player_id        TEXT    NOT NULL REFERENCES players(player_id),
+    season           INTEGER NOT NULL,
+    drives           INTEGER,
+    stops            INTEGER,
+    drive_stop_rate  REAL,
+    PRIMARY KEY (player_id, season)
+);
+INSERT INTO def_drive_stops
+WITH credited_drives AS (
+    SELECT DISTINCT dc.player_id, dc.season, p.game_id, p.fixed_drive, p.fixed_drive_result
+    FROM defensive_credits dc
+    JOIN plays p   ON p.game_id = dc.game_id AND p.play_id = dc.play_id
+    JOIN players pl ON pl.player_id = dc.player_id
+    WHERE p.fixed_drive IS NOT NULL
+)
+SELECT player_id, season,
+       COUNT(*) AS drives,
+       SUM(CASE WHEN fixed_drive_result NOT IN ('Touchdown', 'Field goal') THEN 1 ELSE 0 END) AS stops,
+       AVG(CASE WHEN fixed_drive_result NOT IN ('Touchdown', 'Field goal') THEN 1.0 ELSE 0.0 END) AS drive_stop_rate
+FROM credited_drives
+GROUP BY player_id, season;
+"""
+
+
 # list every play each offensive player was involved in, as a passer, rusher or receiver
 player_plays_sql = """
 DROP VIEW IF EXISTS player_plays;
@@ -507,6 +536,7 @@ QUERIES = [
     ("player_plays", player_plays_sql),
     ("player_situational", player_situational_sql),
     ("def_situational", def_situational_sql),
+    ("def_drive_stops", def_drive_stops_sql),
     ("qb_season", qb_sql),
     ("rb_season", rb_sql),
     ("receiver_season", receiver_sql),

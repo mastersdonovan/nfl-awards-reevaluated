@@ -7,9 +7,9 @@ import pandas as pd
 
 # train_models lives next to this file: import it as a package from main.py, or directly when run on its own
 try:
-    from analyze.train_models import AWARDS, SEED, TARGET, POSITION_GROUPS, load_candidates, features
+    from analyze.train_models import AWARDS, SEED, TARGET, POSITION_GROUPS, DEFENSIVE_AWARDS, load_candidates, features
 except ImportError:
-    from train_models import AWARDS, SEED, TARGET, POSITION_GROUPS, load_candidates, features
+    from train_models import AWARDS, SEED, TARGET, POSITION_GROUPS, DEFENSIVE_AWARDS, load_candidates, features
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import make_pipeline
@@ -31,7 +31,7 @@ TOP_FIELD = 50
 # readable names for model features on the importance chart
 FEATURE_LABELS = {"total_epa": "EPA per game", "epa_per_play": "EPA per play", "third_down_epa": "3rd-down EPA",
                   "q4_epa": "4th-quarter EPA", "close_game_epa": "Close-game EPA", "two_minute_epa": "2-minute EPA",
-                  "games": "Games", "years_exp": "Years of experience", "qb_hits": "QB hits", "tfl": "Tackles for loss",
+                  "drive_stop_rate": "Drive-stop rate", "games": "Games", "years_exp": "Years of experience", "qb_hits": "QB hits", "tfl": "Tackles for loss",
                   "pass_tds": "Pass TDs", "rush_tds": "Rush TDs", "rec_tds": "Receiving TDs", "rec_yards": "Receiving yards",
                   "interceptions_thrown": "Interceptions thrown", "sacks_taken": "Sacks taken"}
 
@@ -106,12 +106,17 @@ def mvp_share_vs_epa(conn):
 def winners_vs_field(conn):
     fig, axes = plt.subplots(1, len(AWARDS), figsize=(13, 4), sharey=False)
     for ax, award in zip(axes, AWARDS):
+        # defensive awards are judged on drive-stop rate instead of EPA (see train_models.py)
+        defensive = award in DEFENSIVE_AWARDS
+        metric = "d.drive_stop_rate" if defensive else "c.total_epa * 1.0 / c.games"
+        join = "LEFT JOIN def_drive_stops d ON d.player_id = c.player_id AND d.season = c.season" if defensive else ""
         df = pd.read_sql(f"""
-        SELECT total_epa * 1.0 / games AS epa_per_game,
-               CASE WHEN won = 1 THEN 'Winners'
-                    WHEN vote_share > 0 THEN 'Other vote-getters'
+        SELECT {metric} AS epa_per_game,
+               CASE WHEN c.won = 1 THEN 'Winners'
+                    WHEN c.vote_share > 0 THEN 'Other vote-getters'
                     ELSE 'No votes' END AS outcome
-        FROM {award.lower()}_candidates
+        FROM {award.lower()}_candidates c
+        {join}
         """, conn)
         order = ["No votes", "Other vote-getters", "Winners"]
         groups = [df.loc[df["outcome"] == o, "epa_per_game"].dropna() for o in order]
@@ -121,9 +126,10 @@ def winners_vs_field(conn):
         ax.scatter([3] * len(winners), winners, s=14, color="#f47230", edgecolor="#333333", linewidth=0.4, zorder=3)
         ax.set_xticks([1, 2, 3], ["No\nvotes", "Other\nvote-getters", "Winners"], fontsize=8)
         ax.set_title(award)
-        ax.axhline(0, color="black", linewidth=0.6)
-    axes[0].set_ylabel("EPA per game")
-    fig.suptitle("EPA per Game by Voting Outcome, 2012–2025 (boxes: middle 50%; dots: each winner)")
+        ax.set_ylabel("Drive-stop rate" if defensive else ("EPA per game" if award == AWARDS[0] else ""))
+        if not defensive:
+            ax.axhline(0, color="black", linewidth=0.6)
+    fig.suptitle("EPA per Game (offense) and Drive-Stop Rate (defense) by Voting Outcome, 2012–2025 (boxes: middle 50%; dots: each winner)")
     fig.tight_layout()
     return save(fig, "fig3_winners_vs_field.png")
 
