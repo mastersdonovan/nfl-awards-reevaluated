@@ -3,5 +3,3 @@ nflreadpy
 pyarrow
 scikit-learn
 matplotlib
-seaborn
-
